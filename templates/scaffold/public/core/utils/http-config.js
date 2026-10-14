@@ -58,9 +58,15 @@ function _hostMatchesEnvSegment(hostname, segment) {
   return hostname.indexOf(segment) !== -1 || hostname.indexOf(segment.slice(1) + '.') === 0;
 }
 
+/** 审核域名两种写法：xxx.audit.qniqni.com、xxx-audit.qniqni.com */
+function _isAuditHost(hostname) {
+  if (!hostname) return false;
+  return hostname.indexOf('.audit') !== -1 || hostname.indexOf('-audit.') !== -1;
+}
+
 function _isQniqniProdHost(hostname) {
   if (!hostname || !/qniqni\.com$/i.test(hostname)) return false;
-  if (hostname.indexOf('.dev') !== -1 || hostname.indexOf('.audit') !== -1) return false;
+  if (hostname.indexOf('.dev') !== -1 || _isAuditHost(hostname)) return false;
   if (_hostMatchesEnvSegment(hostname, '.test')) return false;
   if (_hostMatchesEnvSegment(hostname, '.small-test') || _hostMatchesEnvSegment(hostname, '.new-test')) {
     return false;
@@ -97,8 +103,8 @@ function _resolveEnvByLocation() {
     if (_hostMatchesEnvSegment(hostname, '.test')) {
       return { env: _clonePreset('test'), matched: 'host:.test' };
     }
-    if (hostname.indexOf('.audit') !== -1) {
-      return { env: _clonePreset('audit'), matched: 'host:.audit' };
+    if (_isAuditHost(hostname)) {
+      return { env: _clonePreset('audit'), matched: 'host:audit' };
     }
     if (hostname.indexOf('.dev') !== -1) {
       return { env: _clonePreset('dev'), matched: 'host:.dev' };

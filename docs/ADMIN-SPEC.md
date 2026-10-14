@@ -26,6 +26,7 @@
 | 管理前缀 | `/admin/games/{gameId}/...` |
 | 鉴权 | `X-Admin-Token` = server `ADMIN_TOKEN` |
 | 环境选库 | 按 Host；本机 → 测试库（见 `docs/ops.md`） |
+| 审核域名 | Host 含 `.audit` 或 `-audit.` 都是 audit，判断先于正式域。只认 `.audit` 时，`xxx-audit.qniqni.com` 会落到正式 |
 
 各游戏：`h5-game-server/docs/games/<gameId>/ops.md`（**③-S** 维护）。
 

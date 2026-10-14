@@ -23,8 +23,12 @@
 | 维度 | 规则 |
 |------|------|
 | REST | `/api/games/{gameId}/...` |
-| Channel | `game:{gameId}:{roomId}` |
-| Redis | `h5g:{gameId}:{roomId}:snap` |
+| Channel | 见下方。namespace 固定 `{gameId}_game` |
+| Redis | key `h5g:{gameId}:{roomId}:snap`。`REDIS_PASSWORD` 必填，空密码拒绝连接 |
+
+游戏广播：`CENTRIFUGO_CHANNEL_ENV` 为空时 `{gameId}_game:{roomId}`；非空（去空格并小写）时 `{gameId}_game:{env}:{roomId}`。冒号前仍是 namespace。连通性冒烟用同一 namespace、房间号固定 `test`。本机和 small-test 开放，审核和正式关闭。新游戏在 Centrifugo 配置里只加 `{gameId}_game`。
+
+环境段是进程配置，不要按请求 Host 自动填——广播没有 HTTP 请求。正式留空。与正式共用同一台 Centrifugo 时，审核填 `audit`，小测填 `small-test`。本机 Docker 自有 Centrifugo 时留空。写在该环境的 `config.yml`，进程启动时读取；注释行不算。域名已是小测、但这项为空时，频道仍是 `{gameId}_game:{roomId}`。用冒烟接口返回的 `channel` 核对，小测应为 `{gameId}_game:small-test:test`。
 
 ## 4. 写入顺序（强约束）
 

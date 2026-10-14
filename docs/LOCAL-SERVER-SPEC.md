@@ -51,7 +51,8 @@
 
 | 项 | 约定 |
 |----|------|
-| 规则引擎 | 按 hostname：私网/`localhost` → **`local`**（apiBase `http://<hostname>:4000`）；`.small-test` / `.audit` / 正式域 → 对应远端 |
+| 规则引擎 | 按 hostname：私网/`localhost` → **`local`**（apiBase `http://<hostname>:4000`）；`.small-test` / 审核域名 / 正式域 → 对应远端 |
+| 审核域名 | hostname 含 `.audit` 或 `-audit.` 都是 audit，且先于正式域判断。只认 `.audit` 时，`xxx-audit.qniqni.com` 会落到 prod |
 | 强制 | `?http_env=local\|small-test\|audit\|prod` |
 | **apiBase 预设** | `local` 指向本机/局域网自研后端 `:4000`；远端默认模板新建时 **须询问**是否沿用 |
 | **本地联调** | 浏览器打开 `localhost` 或私网 IP 时走 `local`，连同机 Docker 后端；`PUBLIC_WS_URL=auto` 由后端按 Host 推导 WS |
