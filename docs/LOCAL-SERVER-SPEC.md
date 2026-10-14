@@ -70,6 +70,20 @@
 
 详见 `TECH-STACK.md` §9。
 
+### 5.1 小测电脑浏览器
+
+小测的 `app-index` 在电脑浏览器打开、且不在 App 内、地址还没有 `sim=1` 时，先填用户 ID 和房间号，再进入。App 内打开走桥，不显示这个表单。审核和正式不提供这个入口。
+
+| 项 | 约定 |
+|----|------|
+| 用户 ID | 必填，由测试人员输入 |
+| 房间号 | 预填 `pc-` 加 4 位，可改；允许语音房的纯数字房间号，以便和 App 里的人同房 |
+| 提交 | 当前地址加上 `sim=1`、`simUserId`、`roomId` 后重新打开 |
+
+进入后按这个用户 ID 调 `{userApiBase}/api/user/profile`。查询参数只有 `_time` 和空业务参的 `_sign`（`md5("|" + unix秒 + "|" + signKey)`）。`authorize-token` 使用 `base64(userId,unix秒,browser)`，只在 small-test 的 sim 使用。查失败就停住，不进房。查到的昵称、头像、性别在 `join` 时按该游戏 `rest.md` 的展示字段带上。
+
+本机 sim（`sim-lobby` 或地址已带 `sim=1`）不调资料网关。e2e 也不调。
+
 ---
 
 ## 6. `package.json`

@@ -30,6 +30,12 @@
 
 环境段是进程配置，不要按请求 Host 自动填——广播没有 HTTP 请求。正式留空。与正式共用同一台 Centrifugo 时，审核填 `audit`，小测填 `small-test`。本机 Docker 自有 Centrifugo 时留空。写在该环境的 `config.yml`，进程启动时读取；注释行不算。域名已是小测、但这项为空时，频道仍是 `{gameId}_game:{roomId}`。用冒烟接口返回的 `channel` 核对，小测应为 `{gameId}_game:small-test:test`。
 
+### 3.1 浏览器 sim
+
+`ALLOW_SIM` 默认开启时，只有解析为 **local** 或 **small-test** 才接受 sim。`prod` / `audit` 强制拒绝，错误码 `sim_disabled`。前端用 `?sim=1` 与 `userId` 走 sim；真机用 Header `authorize-token`。
+
+small-test 的 sim 房间号可以是语音房纯数字。游戏服不查账号库。small-test 浏览器 sim 的展示资料由前端查资料网关后，在 `join` 里按该游戏契约带上。本机 sim 可以不带，服务端按 userId 生成占位昵称。
+
 ## 4. 写入顺序（强约束）
 
 `改状态 → version++ → Save Redis → publish IM`。

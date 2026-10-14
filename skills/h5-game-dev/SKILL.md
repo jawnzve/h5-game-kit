@@ -22,6 +22,7 @@ description: >-
 ## 输出
 
 - App 完整：`identity` / Centrifugo / sync / REST；`version` 幂等
+- 小测电脑浏览器：不在 App 内且还没有 `sim=1` 时，先填用户 ID 和可改房间号（允许纯数字），再以 sim 进入。按用户 ID 查 small-test 资料网关，失败则停住；该令牌只在 small-test sim 使用。本机 sim 不查资料。审核、正式不提供该入口。见 `docs/LOCAL-SERVER-SPEC.md` §5.1、`docs/BACKEND-SPEC.md` §3.1
 - `?e2e=1` 钩子；更新 `spec.md` L2 表
 - **③ 子门禁**：提示跑 **`h5-game-test`**（Mock `test:e2e`）至全绿
 
