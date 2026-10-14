@@ -1,13 +1,16 @@
 import '@/styles/tokens.css';
 import '@/styles/actions.css';
+import '@/styles/app-scroll-lock.css';
 import { createApp } from 'vue';
 import { createPinia } from 'pinia';
 import App from '@/App.vue';
 import { setupE2EHooks } from '@/lib/e2e';
 import { initAppLifecycle } from '@/lib/app-lifecycle';
+import { installPageScrollLock } from '@/lib/page-scroll-lock';
 
 const gameId = import.meta.env.VITE_GAME_ID;
 
+installPageScrollLock();
 setupE2EHooks(gameId);
 initAppLifecycle();
 

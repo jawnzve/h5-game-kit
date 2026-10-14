@@ -89,6 +89,13 @@
 - **避免**：背景音乐在 `didEnterBackground` 和关闭页面前调用 `finishRtcAudio`；不要因此把用户的音乐开关关掉。回到前台时，开关仍开着再重新播放，并先等上一次 `finishRtcAudio` 结束，避免晚到的停止把刚播的音乐停掉。点击音效、旁白是否一起停由各游戏自己定
 - **状态**：active
 
+### L-2026-10-14-02 | ③-F dev | #webview #ios #scroll
+
+- **现象**：iOS WebView 里整页可以被手指拖出回弹
+- **根因**：只写 `overflow: hidden` 挡不住系统回弹。要在 `touchmove` 上 `preventDefault`（监听不能是 passive），并且手指下还有能滚的层时必须放行
+- **避免**：App 入口使用脚手架的 `installPageScrollLock` 和 `app-scroll-lock.css`。内部滚动区用 `overflow: auto` 或 `scroll`。`body` 定位写 `top` / `right` / `bottom` / `left`，不要写 `inset`。Preview 不装这份锁定
+- **状态**：active
+
 <!-- 示例（勿删，供复制）：
 ### L-2026-06-30-01 | ④ dev | #webview #vite
 

@@ -1,0 +1,17 @@
+/** App 壳专用：页面本身不滚，只允许内部滚动区域滚（配合 lib/page-scroll-lock.ts） */
+html,
+body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+/* 不写 inset 简写：iOS 14.5 以下不认，body 会缩成内容尺寸，居中弹窗跑到左上角 */
+body {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}

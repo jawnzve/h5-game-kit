@@ -1,6 +1,6 @@
 # App 同步链路（④ 从 werewords 回拷说明）
 
-scaffold 已含：`public/sim-lobby.html`（`{{gameId}}` / `{{gameTitle}}` 占位）。
+scaffold 已含：`public/sim-lobby.html`（`{{gameId}}` / `{{gameTitle}}` 占位）、App 整页滑动锁（`page-scroll-lock.ts`，只在 `app-main.ts` 安装）。
 
 下列文件以 **werewords** 为实现参考，新游戏 ④ 时按需拷贝并改 gameId（不必在 init 时强制覆盖）：
 
