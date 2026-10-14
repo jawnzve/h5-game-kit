@@ -17,7 +17,7 @@
 | 状态 | **Pinia** | 游戏阶段、玩家、视角等 |
 | 样式 | **CSS**（可选 CSS 变量） | 不用 Tailwind / CSS-in-JS |
 | E2E | **Playwright** | L2，Mock IM |
-| 后端契约 | **`im.md` / `rest.md` / fixtures** | 真源在自研后端仓 `h5-game-server/docs/games/<gameId>/`；前端只读；见 `BACKEND-SPEC.md` |
+| 后端契约 | **`im.md` / `rest.md` / fixtures** | 真源在自研后端仓 `h5-game-server-yongyan/docs/games/<gameId>/`；前端只读；见 `BACKEND-SPEC.md` |
 
 **禁止（新游戏 / 开发全程）：** React / Svelte、无 TypeScript 的新业务代码、**修改 `public/core/bridge/hybirdapp-plugin.js`**（功能/修 bug 也不行；封装只走 `src/bridge/`）、在代码中硬编码 IM/REST 字段（以契约为准）。
 
@@ -205,7 +205,7 @@ Playwright `baseURL` 指向 `npm start` 的静态服（默认端口 3100，见 `
 |------|----------------|
 | ① product.md | 阶段 ID、元素 ID、**§1.1 基础设施决策** |
 | ② h5-game-preview | 共用 SFC + **Preview** mock + **App 壳** |
-| ③-S | `h5-game-server`：引擎 + im/rest/fixtures + `go test` |
+| ③-S | `h5-game-server-yongyan`：引擎 + im/rest/fixtures + `go test` |
 | ③-F | App 接 IM/REST/sync（`h5-game-dev`） |
 | ③-A | `h5-game-admin-yongyan`（§1.1 要管理端时） |
 | ③ 子门禁 | Mock `test:e2e`（玩家 + admin） |

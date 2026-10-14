@@ -12,7 +12,7 @@
 | 失败处理 | 在 ④ 修代码并重跑，**不进 ⑤** |
 | 与 Mock | ③ `test:e2e`（Mock）仍保留；④ 验 Mock 覆盖不到的对接面 |
 
-## 2. 环境（`h5-game-server` Docker Compose）
+## 2. 环境（`h5-game-server-yongyan` Docker Compose）
 
 建议 profile：**`live`**（与现有 `test` profile 的 `smoke`/`e2e` 并存或合并演进）。
 
@@ -28,7 +28,7 @@
 ### 启动
 
 ```powershell
-cd <h5-game-server>
+cd <h5-game-server-yongyan>
 docker compose --profile live up -d --build
 ```
 
@@ -67,7 +67,7 @@ docker compose --profile live up -d --build
 # kit 根目录
 & ".\scripts\run-live-integration.ps1" `
   -GameId "werewords" `
-  -ServerRoot "H:\path\h5-game-server" `
+  -ServerRoot "H:\path\h5-game-server-yongyan" `
   -GameRepo "H:\path\werewords" `
   -AdminRoot "H:\path\h5-game-admin-yongyan"   # 无管理端可省略
 ```
@@ -76,7 +76,7 @@ docker compose --profile live up -d --build
 
 | 仓 | 建议脚本 | 说明 |
 |----|----------|------|
-| `h5-game-server` | `docker compose --profile test run --rm e2e` | 已有 |
+| `h5-game-server-yongyan` | `docker compose --profile test run --rm e2e` | 已有 |
 | 游戏前端仓 | `npm run test:e2e:live` | werewords：`tests/e2e/werewords.live.spec.js` |
 | `h5-game-admin-yongyan` | `npm run test:e2e:live` | `tests/e2e/admin-werewords.live.spec.cjs` |
 

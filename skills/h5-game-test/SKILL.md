@@ -2,7 +2,7 @@
 name: h5-game-test
 description: >-
   语音房 H5 流程③ 子门禁（玩家）：Playwright Mock L2、读 last-run.json、修至 spec 全绿。
-  全绿后与其他 ③ 子门禁一并进入 ④ live。根因在服务端 → 改 h5-game-server。
+  全绿后与其他 ③ 子门禁一并进入 ④ live。根因在服务端 → 改 h5-game-server-yongyan。
 ---
 # h5-game-test
 

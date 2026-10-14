@@ -16,7 +16,7 @@ Mock 全绿后进入 **④ live**（`h5-game-live-test`）；**④ 全绿后** �
 1. 阅读 h5-game-kit/skills/h5-game-test/SKILL.md 与 docs/WORKFLOW-MODES.md（③ 子门禁 → ④ live → ⑤ sim）
 2. 对照 docs/games/<gameId>/product.md 与 spec.md；npm run build && npm run test:e2e（Mock，非 live）
 3. 读取 tests/e2e/last-run.json
-4. 若失败：优先改游戏仓 src/ 与 tests/；契约缺口 → ③-S h5-game-server
+4. 若失败：优先改游戏仓 src/ 与 tests/；契约缺口 → ③-S，改 h5-game-server-yongyan
 5. 禁止修改 hybirdapp-plugin.js；禁止在前端仓编造 im/rest
 6. Mock L2 全绿 → 检查 ③-S go test、③-A admin Mock（若 §1.1 要管理端）→ 提示 ④ run-live-integration / h5-game-live-test
 7. 同一用例连续失败 3 次 → BLOCKED

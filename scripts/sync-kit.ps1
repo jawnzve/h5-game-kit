@@ -5,7 +5,7 @@
 
 .DESCRIPTION
   覆盖：Rule、（可选）Skills、e2e helpers、run-e2e.ps1、KIT_VERSION、KIT_README
-  不覆盖：product.md、spec.md、<gameId>.spec.js、src/、BACKEND-CONTRACTS.md（契约在 h5-game-server）
+  不覆盖：product.md、spec.md、<gameId>.spec.js、src/、BACKEND-CONTRACTS.md（契约在 h5-game-server-yongyan）
 
 .EXAMPLE
   & "<kit-root>\scripts\sync-kit.ps1" `

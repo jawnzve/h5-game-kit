@@ -9,7 +9,7 @@ alwaysApply: true
 ## 范围
 
 - **游戏前端仓**：**H5 only**（Vue 3 + Vite + TypeScript + Pinia，见 kit `docs/TECH-STACK.md`）；禁止新游戏用 React 作主 UI
-- **后端**：由 **本工具链自研**（默认仓 `h5-game-server`：Go + Centrifugo + Redis + 按需 MySQL）；可读改该后端仓
+- **后端**：由 **本工具链自研**（仓库 `h5-game-server-yongyan`：Go + Centrifugo + Redis + 按需 MySQL）；可读改该后端仓
 - **管理端**：仓库 `h5-game-admin-yongyan`（React + Ant Design）；运营 API 真源在后端 `ops.md`，**禁止**在游戏前端仓或 admin 仓复制/编造 `ops.md`
 - **契约真源**：`im.md` / `rest.md` / `fixtures` 写在后端仓 `docs/games/<gameId>/`；`ops.md` 同目录（运营）；**前端仓不存副本**，只维护指针。③ 只读真源，**禁止编造**业务字段
 
@@ -21,7 +21,7 @@ alwaysApply: true
 
 - ① 产出 `product.md`（**§1.1 基础设施决策**必填）；**未确认不得进 ②**
 - ② Preview：**须**可阶段跳转 + mock 状态；**禁止**接真 IM/REST；**未确认不得进 ③**
-- ③ 问清本机 `h5-game-server` / `h5-game-admin-yongyan`（按需）路径；三轨可并行
+- ③ 问清本机 `h5-game-server-yongyan` / `h5-game-admin-yongyan`（按需）路径；三轨可并行
 - ③ **子门禁**：`go test` 绿 + 玩家 `test:e2e`（Mock）绿 +（有管理端）admin `test:e2e`（Mock）绿 → 进 ④
 - ④ 按 `LIVE-INTEGRATION-SPEC.md` 跑 live 集成至全绿
 - ⑤ **④ 全绿后** `sim-lobby` 人工体验拍板
@@ -62,7 +62,7 @@ alwaysApply: true
 ## 契约
 
 - 契约真源在后端仓；本工具链在 **③-S** 维护
-- 缺口或缺字段 → **回 ③-S 改 `h5-game-server`**，禁止在前端仓编造
+- 缺口或缺字段 → **回 ③-S 改 `h5-game-server-yongyan`**，禁止在前端仓编造
 
 ## IM
 
@@ -75,7 +75,7 @@ alwaysApply: true
 - **④ 门禁**：`LIVE-INTEGRATION-SPEC.md` 全部 live 用例全绿
 - **⑤**：④ 全绿后人工 sim；**④ 未绿不做正式 ⑤**
 - H5 测修改 `src/` / `tests/`；**禁止**改 `hybirdapp-plugin.js`
-- 根因在服务端可改 `h5-game-server`
+- 根因在服务端可改 `h5-game-server-yongyan`
 
 ## 通用踩坑（kit LESSONS）
 
@@ -86,4 +86,4 @@ alwaysApply: true
 
 - `docs/TECH-STACK.md` · `docs/WORKFLOW-MODES.md` · `docs/LIVE-INTEGRATION-SPEC.md`
 - `docs/BACKEND-SPEC.md` · `docs/ADMIN-SPEC.md`
-- 仓库 `h5-game-server`、`h5-game-admin-yongyan`（按需）
+- 仓库 `h5-game-server-yongyan`、`h5-game-admin-yongyan`（按需）

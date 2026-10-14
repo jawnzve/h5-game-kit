@@ -25,7 +25,7 @@
 
 | 轨 | 仓 | Skill | 产出 |
 |----|-----|-------|------|
-| **③-S** | `h5-game-server` | `h5-game-server` | 引擎 + `im.md` / `rest.md` / fixtures +（按需）`ops.md` / SQL / admin handler |
+| **③-S** | `h5-game-server-yongyan` | `h5-game-server` | 引擎 + `im.md` / `rest.md` / fixtures +（按需）`ops.md` / SQL / admin handler |
 | **③-F** | 游戏前端仓 | `h5-game-dev` | App 完整接 IM/REST/sync（**非** Preview） |
 | **③-A** | `h5-game-admin-yongyan` | `h5-game-admin` | 运营页面 + `admin-spec.md`（**仅** ① 需要管理端时） |
 

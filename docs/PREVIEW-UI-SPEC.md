@@ -11,7 +11,7 @@
 |------|-------|------|
 | ① | `h5-game-spec` | `product.md` 确认 |
 | **②** | **`h5-game-preview`** | 共用 SFC + **Preview 壳** + App 壳 |
-| ③ | `h5-game-server` | 自研后端引擎 + 契约 |
+| ③ | `h5-game-server-yongyan` | 自研后端引擎 + 契约 |
 | ④ | `h5-game-dev` | App 接真数据 |
 | ⑤ | `h5-game-test` | L2 全绿 |
 | ⑥ | — | sim-lobby 人工验收 |

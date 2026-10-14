@@ -16,7 +16,7 @@ description: >-
 ## 前置
 
 1. 管理端仓库是 `h5-game-admin-yongyan`。在该仓库加页面，不新建管理端
-2. **先问/确认** `h5-game-server` 路径；`ops.md` 与 handler 一致
+2. **先问/确认** `h5-game-server-yongyan` 路径；`ops.md` 与 handler 一致
 3. product **§1.1** 已确认需要管理端
 
 ## 输出

@@ -22,7 +22,7 @@ description: >-
 | product draft / **§1.1 基础设施**或玩法未确认 | **① 门禁** | 列待确认项，**不进 ②** |
 | product 已确认，UI/Preview 未就绪 | **②** | → `h5-game-preview` |
 | Preview 已有但用户**未确认原型** | **② 门禁** | 请用户确认 Preview；**不进 ③** |
-| ② 已确认，后端引擎/契约未齐 | **③-S** | → `h5-game-server`（**先问** server 路径） |
+| ② 已确认，后端引擎/契约未齐 | **③-S** | → skill `h5-game-server`，仓库 `h5-game-server-yongyan` |
 | 引擎有但 `go test` 未绿 | **③-S 门禁** | 跑测至全绿 |
 | ② 已确认，App 未完整对接 | **③-F** | → `h5-game-dev` |
 | ① 要管理端，admin 页面未齐 | **③-A** | → skill `h5-game-admin`，仓库 `h5-game-admin-yongyan`；可与 ③-S/③-F 并行 |
@@ -31,7 +31,7 @@ description: >-
 | ③ 子门禁全绿，live 未绿或未跑 | **④** | → `h5-game-live-test` / `run-live-integration.ps1` |
 | ④ 全绿 | **⑤** | 提示 `sim-lobby` **人工产品验收** |
 
-`h5-game-server` 未齐且用户暂不开发后端 → 可停在 **预览终点（② 已确认）**。
+`h5-game-server-yongyan` 未齐且用户暂不开发后端 → 可停在 **预览终点（② 已确认）**。
 
 **基础设施判断**：product **§1.1**「是否需要管理端」= 是 → ③ 含 **③-A** + ④ 含 admin live；「是否需要 MySQL」= 是 → ③-S 含 SQL + ④ 含 `mysql-test` 与查库断言。
 

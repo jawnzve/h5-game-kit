@@ -15,7 +15,7 @@ description: >-
 
 ## 前置
 
-1. **先问**路径：`h5-game-server`（必须）、游戏前端仓、`h5-game-admin-yongyan`（① §1.1 要管理端时）
+1. **先问**路径：`h5-game-server-yongyan`（必须）、游戏前端仓、`h5-game-admin-yongyan`（① §1.1 要管理端时）
 2. `docker compose` 可用；`config.yml` 已配置
 3. product **§1.1** 已确认（决定是否跑 admin live / mysql-test）
 
@@ -24,7 +24,7 @@ description: >-
 1. 读 `LIVE-INTEGRATION-SPEC.md` 与 product §1.1
 2. 启动 live 环境：
    ```powershell
-   cd <h5-game-server>
+   cd <h5-game-server-yongyan>
    docker compose --profile live up -d --build
    # profile live 未就绪时，可暂用：docker compose up -d --build
    ```
@@ -67,5 +67,5 @@ description: >-
 ## 参考
 
 - `docs/LIVE-INTEGRATION-SPEC.md`
-- `h5-game-server/README.md`（e2e / compose）
+- `h5-game-server-yongyan/README.md`（e2e / compose）
 - Skill：`h5-game-test`（③ Mock，对照用）

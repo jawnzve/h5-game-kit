@@ -1,7 +1,7 @@
 ---
 name: h5-game-server
 description: >-
-  语音房 H5 流程③-S：在 h5-game-server 注册 Engine、撰写 im/rest/fixtures；
+  语音房 H5 流程③-S：在 h5-game-server-yongyan 注册 Engine、撰写 im/rest/fixtures；
   go test 全绿为 ③ 子门禁。① 要管理端/MySQL 时一并 ops/SQL/admin handler。
   触发：② Preview 已确认。
 ---
@@ -15,7 +15,7 @@ description: >-
 
 ## 前置
 
-1. **先问**用户：`h5-game-server` 绝对路径（**禁止**自动 clone）
+1. 后端仓库是 `h5-game-server-yongyan`。先确认本机路径（**禁止**自动 clone）
 2. `product.md` 已确认（含 **§1.1**）
 
 ## 输出

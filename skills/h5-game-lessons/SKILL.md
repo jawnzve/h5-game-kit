@@ -12,7 +12,7 @@ description: >-
 |------|--------------------------|
 | kit `docs/LESSONS.md` — **跨游戏** H5/Loop/测试陷阱 | 本游戏 IM 字段、阶段、userId → `spec.md` 视角矩阵 |
 | 低版本 WebView、Vite target、Playwright mock 等 | 产品未定 → `product.md` §16 |
-| Pinia / e2e 钩子 / last-run 排查模式 | 后端缺文档/字段 → 回 ③ 改 `h5-game-server` 契约与引擎 |
+| Pinia / e2e 钩子 / last-run 排查模式 | 后端缺文档/字段 → 回 ③ 改 `h5-game-server-yongyan` 契约与引擎 |
 | | 游戏专有上下文 → 游戏仓 `AGENT.md`（`agentmd-creator`） |
 
 **Skill 不会自动记游戏专有坑**；游戏上下文靠前端 `product.md` / `spec.md`、后端仓 `im.md`（③）与可选 `AGENT.md`。

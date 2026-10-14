@@ -25,7 +25,7 @@
 | 项 | 决策 | 说明 |
 |----|------|------|
 | 是否需要管理端 | 是 | `h5-game-admin-yongyan` 词库与自定义词审核 |
-| 是否需要 MySQL | 是 | 系统词库、用户提交词；`h5-game-server/docs/sql/` |
+| 是否需要 MySQL | 是 | 系统词库、用户提交词；`h5-game-server-yongyan/docs/sql/` |
 | 管理功能清单 | 系统词库 CRUD、Excel 导入；自定义词 promote/ignore | 见下文 §17 |
 | Redis / Centrifugo | 需要 | 局内 Redis + IM 广播 |
 
@@ -74,7 +74,7 @@
 | **后端** | 全部游戏逻辑真源：阶段流转、胜负、计票/平票/弃权、猜中判定、逃跑与换村长、倒计时、队列等 |
 | **前端** | 按契约展示 UI、采集操作并上报；**不实现、不推断**裁决逻辑；只渲染 IM/sync 下发的状态 |
 
-> **③-F** 对接时以自研后端仓契约为准。冲突或缺字段 → 回 **③-S** 改 `h5-game-server`，不得前端自行补逻辑。
+> **③-F** 对接时以自研后端仓契约为准。冲突或缺字段 → 回 **③-S** 改 `h5-game-server-yongyan`，不得前端自行补逻辑。
 
 ---
 
@@ -466,7 +466,7 @@ flowchart TB
 |----|------|
 | 是否需要管理端 | 是 |
 | 管理功能 | 系统词库 CRUD、Excel 导入；玩家自定义词审核（promote / ignore） |
-| 持久化 | MySQL（`h5-game-server/docs/sql/`）；村长 `mayor-word` 从服务端 Catalog 抽词 |
+| 持久化 | MySQL（`h5-game-server-yongyan/docs/sql/`）；村长 `mayor-word` 从服务端 Catalog 抽词 |
 | 管理 UI | `h5-game-admin-yongyan`：`/games/werewords/words`、`/games/werewords/custom-words` |
 | 验收 | ③ admin Mock E2E 全绿 + **④ live**（含查库）+ ⑤ sim 可选手动点 admin |
 

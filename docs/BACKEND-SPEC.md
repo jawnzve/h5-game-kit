@@ -1,4 +1,4 @@
-# 自研后端规格（h5-game-server）
+# 自研后端规格（h5-game-server-yongyan）
 
 > 多游戏一服务。新游戏 **不**新建后端仓，只加引擎与契约。  
 > 与 **`WORKFLOW-MODES.md` ③-S** 对应。
@@ -7,7 +7,7 @@
 
 | 项 | 说明 |
 |----|------|
-| 默认仓名 | `h5-game-server` |
+| 默认仓名 | `h5-game-server-yongyan` |
 | 技术 | Go + Centrifugo + Redis +（按需）MySQL |
 | 获取 | kit **不**自动 clone；进 ③-S 时 AI **询问**本机路径 |
 

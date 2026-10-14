@@ -16,7 +16,7 @@
 
 | 仓 | 职责 |
 |----|------|
-| **h5-game-server** | Go 引擎、Redis、Centrifugo、**MySQL**、`/admin/games/{gameId}/...` |
+| **h5-game-server-yongyan** | Go 引擎、Redis、Centrifugo、**MySQL**、`/admin/games/{gameId}/...` |
 | **h5-game-admin-yongyan** | 管理壳、页面、`src/api/<gameId>.ts` |
 | **游戏前端仓** | `BACKEND-CONTRACTS.md` 指针；**不**复制 ops/SQL |
 
@@ -30,7 +30,7 @@
 | 审核域名 | Host 含 `.audit` 或 `-audit.` 都是 audit，判断先于正式域。只认 `.audit` 时，`xxx-audit.qniqni.com` 会落到正式 |
 | 游戏服地址 | 与玩家页同一套：local `http://<hostname>:4000`；small-test `https://chanpin-yongyan-h5-game-server-yongyan.small-test.haochang.tv`；audit `https://h5-game-server-yongyan-audit.qniqni.com`；prod `https://h5-game-server-yongyan.qniqni.com`。管理端不查资料网关 |
 
-各游戏：`h5-game-server/docs/games/<gameId>/ops.md`（**③-S** 维护）。
+各游戏：`h5-game-server-yongyan/docs/games/<gameId>/ops.md`（**③-S** 维护）。
 
 ## 4. 新游戏 checklist（§1.1 要管理端时）
 
