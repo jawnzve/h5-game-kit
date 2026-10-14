@@ -113,6 +113,7 @@ interface Window {
   httpConfig?: {
     currentEnv: {
       apiBase: string;
+      userApiBase?: string;
       signKey: string;
       trackLogUrl?: string;
       name: string;

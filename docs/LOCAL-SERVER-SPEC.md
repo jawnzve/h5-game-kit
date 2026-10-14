@@ -54,9 +54,18 @@
 | 规则引擎 | 按 hostname：私网/`localhost` → **`local`**（apiBase `http://<hostname>:4000`）；`.small-test` / 审核域名 / 正式域 → 对应远端 |
 | 审核域名 | hostname 含 `.audit` 或 `-audit.` 都是 audit，且先于正式域判断。只认 `.audit` 时，`xxx-audit.qniqni.com` 会落到 prod |
 | 强制 | `?http_env=local\|small-test\|audit\|prod` |
-| **apiBase 预设** | `local` 指向本机/局域网自研后端 `:4000`；远端默认模板新建时 **须询问**是否沿用 |
+| **apiBase / userApiBase** | 见下方地址表。新建游戏沿用，不要改成别的项目地址 |
 | **本地联调** | 浏览器打开 `localhost` 或私网 IP 时走 `local`，连同机 Docker 后端；`PUBLIC_WS_URL=auto` 由后端按 Host 推导 WS |
 | 导出 | `window.httpConfig.currentEnv` |
+
+| 环境 | 游戏服 `apiBase` | 资料网关 `userApiBase` |
+|------|------------------|------------------------|
+| local | `http://<hostname>:4000` | 空，不查资料 |
+| small-test | `https://chanpin-yongyan-h5-game-server-yongyan.small-test.haochang.tv` | `https://chanpin-wanfa-proxy.small-test.haochang.tv` |
+| audit | `https://h5-game-server-yongyan-audit.qniqni.com` | `https://chanpin-wanfa-proxy.audit.qniqni.com` |
+| prod | `https://h5-game-server-yongyan.qniqni.com` | `https://h5-online-game.qniqni.com` |
+
+认不出的主机回落到 small-test。
 
 ---
 

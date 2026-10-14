@@ -232,7 +232,7 @@ Playwright `baseURL` 指向 `npm start` 的静态服（默认端口 3100，见 `
 ② `h5-game-preview`：**先实现共用组件**，再交付 Preview（完整 mock 矩阵）+ App 入口（壳，预留 services 钩子）。  
 ④ `h5-game-dev`：只改 **App 版**数据流；Preview 保持 mock 供回归 UI。
 
-**http-config**：新建游戏时默认 **witchs-poison** 的 apiBase 预设；AI **须询问**是否沿用。本机 `npm start` 打开页面时，apiBase 仍走 **远端 dev/test**，不指向 `localhost:4000`。
+**http-config**：游戏服和资料网关预设固定为当前 local / small-test / audit / prod，见 `LOCAL-SERVER-SPEC.md` §4。新建游戏沿用，不要改成别的项目地址。本机和私网打开页面时，apiBase 指向 `http://<hostname>:4000`。
 
 ---
 

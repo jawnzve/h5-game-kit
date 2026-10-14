@@ -2,7 +2,7 @@
 
 | 文件 | 说明 |
 |------|------|
-| `http-config.js` | 按 hostname 选 apiBase / signKey |
+| `http-config.js` | 按 hostname 选 apiBase / userApiBase / signKey |
 | `track-log.js` | 埋点；EventTime 优先 `ServerTimeSync.now()` |
 | `server-time-sync.js` | 服务器时间 |
 | `game-sync.js` | sync 调度壳（通用时机） |

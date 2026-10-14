@@ -51,7 +51,7 @@ description: >-
 
 ## 用户只输入规则时
 
-1. 无 gameId → 先问；询问 http-config 是否沿用既有 apiBase 预设
+1. 无 gameId → 先问。游戏服和资料网关地址已在脚手架 `http-config.js`，沿用，不要改，除非用户明确说域名变了
 2. 无游戏仓 → 提示 `new-game.ps1` / `init-game.ps1 -InstallSkills`
 3. **①** → 写 product + **§1.1**；请用户确认玩法与基础设施
 4. 确认后 **②** → Preview；**请用户确认原型**

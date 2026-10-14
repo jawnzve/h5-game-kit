@@ -7,9 +7,10 @@
 
 | 项 | 说明 |
 |----|------|
-| 默认仓名 | `h5-game-admin` |
+| 默认仓名 | `h5-game-admin`（当前这套是 `h5-game-admin-yongyan`） |
 | 技术 | Vite + React + Ant Design |
 | 获取 | kit **不**自动 clone；进 ③-A 时 AI **询问**本机路径 |
+| 下一款 | **在现有仓库里加页面**，不新建管理端。`src/pages/<gameId>/`、`src/api/<gameId>.ts`，并在布局菜单加一项 |
 
 ## 2. 职责划分
 
@@ -27,6 +28,7 @@
 | 鉴权 | `X-Admin-Token` = server `ADMIN_TOKEN` |
 | 环境选库 | 按 Host；本机 → 测试库（见 `docs/ops.md`） |
 | 审核域名 | Host 含 `.audit` 或 `-audit.` 都是 audit，判断先于正式域。只认 `.audit` 时，`xxx-audit.qniqni.com` 会落到正式 |
+| 游戏服地址 | 与玩家页同一套：local `http://<hostname>:4000`；small-test `https://chanpin-yongyan-h5-game-server-yongyan.small-test.haochang.tv`；audit `https://h5-game-server-yongyan-audit.qniqni.com`；prod `https://h5-game-server-yongyan.qniqni.com`。管理端不查资料网关 |
 
 各游戏：`h5-game-server/docs/games/<gameId>/ops.md`（**③-S** 维护）。
 

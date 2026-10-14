@@ -15,7 +15,7 @@ description: >-
 
 ## 前置
 
-1. **先问** `h5-game-admin` 路径
+1. **先问**现有 `h5-game-admin` 路径（当前为 `h5-game-admin-yongyan`）。在该仓库加页面，不新建管理端
 2. **先问/确认** `h5-game-server` 路径；`ops.md` 与 handler 一致
 3. product **§1.1** 已确认需要管理端
 
