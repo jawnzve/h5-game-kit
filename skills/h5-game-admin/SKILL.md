@@ -1,7 +1,7 @@
 ---
 name: h5-game-admin
 description: >-
-  语音房 H5 流程③-A：在 h5-game-admin 按 ops.md 实现运营页面。
+  语音房 H5 流程③-A：在 h5-game-admin-yongyan 按 ops.md 实现运营页面。
   仅当 product §1.1 需要管理端时。Mock Playwright 全绿为 ③ 子门禁；真库验收入 ④ live。
   触发：§1.1 要管理端、③-S 已有 ops.md。
 ---
@@ -15,7 +15,7 @@ description: >-
 
 ## 前置
 
-1. **先问**现有 `h5-game-admin` 路径（当前为 `h5-game-admin-yongyan`）。在该仓库加页面，不新建管理端
+1. 管理端仓库是 `h5-game-admin-yongyan`。在该仓库加页面，不新建管理端
 2. **先问/确认** `h5-game-server` 路径；`ops.md` 与 handler 一致
 3. product **§1.1** 已确认需要管理端
 

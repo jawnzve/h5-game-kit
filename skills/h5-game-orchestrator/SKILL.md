@@ -25,9 +25,9 @@ description: >-
 | ② 已确认，后端引擎/契约未齐 | **③-S** | → `h5-game-server`（**先问** server 路径） |
 | 引擎有但 `go test` 未绿 | **③-S 门禁** | 跑测至全绿 |
 | ② 已确认，App 未完整对接 | **③-F** | → `h5-game-dev` |
-| ① 要管理端，admin 页面未齐 | **③-A** | → `h5-game-admin`（**先问** admin 路径）；可与 ③-S/③-F 并行 |
+| ① 要管理端，admin 页面未齐 | **③-A** | → skill `h5-game-admin`，仓库 `h5-game-admin-yongyan`；可与 ③-S/③-F 并行 |
 | ③ 某轨完成，玩家 Mock L2 未绿 | **③ 子门禁** | → `h5-game-test` |
-| ③ 有管理端，admin Mock L2 未绿 | **③ 子门禁** | → `h5-game-admin` `npm run test:e2e` |
+| ③ 有管理端，admin Mock L2 未绿 | **③ 子门禁** | → 在 `h5-game-admin-yongyan` 跑 `npm run test:e2e` |
 | ③ 子门禁全绿，live 未绿或未跑 | **④** | → `h5-game-live-test` / `run-live-integration.ps1` |
 | ④ 全绿 | **⑤** | 提示 `sim-lobby` **人工产品验收** |
 

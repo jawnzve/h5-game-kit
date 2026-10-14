@@ -207,7 +207,7 @@ Playwright `baseURL` 指向 `npm start` 的静态服（默认端口 3100，见 `
 | ② h5-game-preview | 共用 SFC + **Preview** mock + **App 壳** |
 | ③-S | `h5-game-server`：引擎 + im/rest/fixtures + `go test` |
 | ③-F | App 接 IM/REST/sync（`h5-game-dev`） |
-| ③-A | `h5-game-admin`（§1.1 要管理端时） |
+| ③-A | `h5-game-admin-yongyan`（§1.1 要管理端时） |
 | ③ 子门禁 | Mock `test:e2e`（玩家 + admin） |
 | ④ live | 真联调自动化（`h5-game-live-test`） |
 | ⑤ sim | 人工多窗产品验收 |

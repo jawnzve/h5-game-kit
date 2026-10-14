@@ -1,4 +1,4 @@
-# 管理端规格（h5-game-admin）
+# 管理端规格（h5-game-admin-yongyan）
 
 > 多游戏共用运营后台；与玩家链路 **①–⑤** 并行。  
 > product **§1.1 需要管理端** 时：③-A 实现 + Mock E2E 为 **③ 子门禁**；**④ live** 验真 server + MySQL。
@@ -7,7 +7,7 @@
 
 | 项 | 说明 |
 |----|------|
-| 默认仓名 | `h5-game-admin`（当前这套是 `h5-game-admin-yongyan`） |
+| 默认仓名 | `h5-game-admin-yongyan` |
 | 技术 | Vite + React + Ant Design |
 | 获取 | kit **不**自动 clone；进 ③-A 时 AI **询问**本机路径 |
 | 下一款 | **在现有仓库里加页面**，不新建管理端。`src/pages/<gameId>/`、`src/api/<gameId>.ts`，并在布局菜单加一项 |
@@ -17,7 +17,7 @@
 | 仓 | 职责 |
 |----|------|
 | **h5-game-server** | Go 引擎、Redis、Centrifugo、**MySQL**、`/admin/games/{gameId}/...` |
-| **h5-game-admin** | 管理壳、页面、`src/api/<gameId>.ts` |
+| **h5-game-admin-yongyan** | 管理壳、页面、`src/api/<gameId>.ts` |
 | **游戏前端仓** | `BACKEND-CONTRACTS.md` 指针；**不**复制 ops/SQL |
 
 ## 3. API 约定（共用壳）

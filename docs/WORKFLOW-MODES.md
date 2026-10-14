@@ -27,7 +27,7 @@
 |----|-----|-------|------|
 | **③-S** | `h5-game-server` | `h5-game-server` | 引擎 + `im.md` / `rest.md` / fixtures +（按需）`ops.md` / SQL / admin handler |
 | **③-F** | 游戏前端仓 | `h5-game-dev` | App 完整接 IM/REST/sync（**非** Preview） |
-| **③-A** | `h5-game-admin` | `h5-game-admin` | 运营页面 + `admin-spec.md`（**仅** ① 需要管理端时） |
+| **③-A** | `h5-game-admin-yongyan` | `h5-game-admin` | 运营页面 + `admin-spec.md`（**仅** ① 需要管理端时） |
 
 三轨可并行；**③ 完成** = 各轨实现齐备 + **子门禁**全绿。
 
@@ -37,7 +37,7 @@
 |--------|------|------|
 | 后端 | `go test ./internal/games/<gameId>/... -count=1` | 内存引擎；不连 Redis / WS / MySQL |
 | 玩家前端 | `npm run test:e2e`（Mock API/IM） | 对照 `spec.md` L2；Skill：`h5-game-test` |
-| 管理端 | `h5-game-admin` `npm run test:e2e`（Mock `/admin/...`） | 仅 ① 需要管理端时 |
+| 管理端 | 在 `h5-game-admin-yongyan` 跑 `npm run test:e2e`（Mock `/admin/...`） | 仅 ① 需要管理端时 |
 
 **未绿不得进 ④**。Mock 子测用于开发期快速回归，**不能替代** ④ 真联调。
 

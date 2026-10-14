@@ -306,7 +306,7 @@ UI 复杂度低（只有两三个阶段、无跨阶段保留的 UI 状态）时�
 | 是否需要管理端 | 同 §1.1 |
 | 管理功能 | 页面与 ops API 清单 |
 | 持久化 | MySQL 表与脚本路径 |
-| 管理 UI | `h5-game-admin` 路由 |
+| 管理 UI | `h5-game-admin-yongyan` 路由 |
 | 验收 | ③ Mock admin E2E 全绿 + **④ live**（含查库）+ ⑤ sim 可选手动点 admin |
 
 ---

@@ -1,6 +1,6 @@
 # 管理端 L2 用例 — {{gameName}}（gameId: `{{gameId}}`）
 
-> 仓: `h5-game-admin` · **③ 子门禁**: `npm run test:e2e`（Mock）  
+> 仓: `h5-game-admin-yongyan` · **③ 子门禁**: `npm run test:e2e`（Mock）  
 > **④ live**: `npm run test:e2e:live`（真 server + MySQL，见 kit `LIVE-INTEGRATION-SPEC.md`）  
 > Mock 拦截 `/admin/games/{{gameId}}/**`。契约见后端 `ops.md`。
 

@@ -69,7 +69,7 @@ docker compose --profile live up -d --build
   -GameId "werewords" `
   -ServerRoot "H:\path\h5-game-server" `
   -GameRepo "H:\path\werewords" `
-  -AdminRoot "H:\path\h5-game-admin"   # 无管理端可省略
+  -AdminRoot "H:\path\h5-game-admin-yongyan"   # 无管理端可省略
 ```
 
 ### 4.2 分仓（实现演进中）
@@ -78,7 +78,7 @@ docker compose --profile live up -d --build
 |----|----------|------|
 | `h5-game-server` | `docker compose --profile test run --rm e2e` | 已有 |
 | 游戏前端仓 | `npm run test:e2e:live` | werewords：`tests/e2e/werewords.live.spec.js` |
-| `h5-game-admin` | `npm run test:e2e:live` | `tests/e2e/admin-werewords.live.spec.cjs` |
+| `h5-game-admin-yongyan` | `npm run test:e2e:live` | `tests/e2e/admin-werewords.live.spec.cjs` |
 
 > **v0.2.1**：werewords + admin 已提供 live 用例；server 提供 `docker-compose.live.yml` + `config.live.docker.yml`。
 

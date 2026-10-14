@@ -24,7 +24,7 @@
 
 | 项 | 决策 | 说明 |
 |----|------|------|
-| 是否需要管理端 | 是 | `h5-game-admin` 词库与自定义词审核 |
+| 是否需要管理端 | 是 | `h5-game-admin-yongyan` 词库与自定义词审核 |
 | 是否需要 MySQL | 是 | 系统词库、用户提交词；`h5-game-server/docs/sql/` |
 | 管理功能清单 | 系统词库 CRUD、Excel 导入；自定义词 promote/ignore | 见下文 §17 |
 | Redis / Centrifugo | 需要 | 局内 Redis + IM 广播 |
@@ -467,7 +467,7 @@ flowchart TB
 | 是否需要管理端 | 是 |
 | 管理功能 | 系统词库 CRUD、Excel 导入；玩家自定义词审核（promote / ignore） |
 | 持久化 | MySQL（`h5-game-server/docs/sql/`）；村长 `mayor-word` 从服务端 Catalog 抽词 |
-| 管理 UI | `h5-game-admin`：`/games/werewords/words`、`/games/werewords/custom-words` |
+| 管理 UI | `h5-game-admin-yongyan`：`/games/werewords/words`、`/games/werewords/custom-words` |
 | 验收 | ③ admin Mock E2E 全绿 + **④ live**（含查库）+ ⑤ sim 可选手动点 admin |
 
 ---

@@ -25,7 +25,7 @@ h5-game-kit/
 │   ├── WORKFLOW-MODES.md          # ①–⑤ / 预览·完整终点
 │   ├── LIVE-INTEGRATION-SPEC.md   # ④ 真联调自动化
 │   ├── BACKEND-SPEC.md            # 自研后端（多游戏一服务）
-│   ├── ADMIN-SPEC.md              # 管理端（h5-game-admin，③-A）
+│   ├── ADMIN-SPEC.md              # 管理端（h5-game-admin-yongyan，③-A）
 │   ├── TECH-STACK.md              # 技术栈与目录约定
 │   ├── LOCAL-SERVER-SPEC.md       # 本地服 / http-config / sim-lobby
 │   ├── PREVIEW-UI-SPEC.md         # Preview 外壳规范

@@ -15,7 +15,7 @@ description: >-
 
 ## 前置
 
-1. **先问**路径：`h5-game-server`（必须）、游戏前端仓、`h5-game-admin`（① §1.1 要管理端时）
+1. **先问**路径：`h5-game-server`（必须）、游戏前端仓、`h5-game-admin-yongyan`（① §1.1 要管理端时）
 2. `docker compose` 可用；`config.yml` 已配置
 3. product **§1.1** 已确认（决定是否跑 admin live / mysql-test）
 
@@ -38,7 +38,7 @@ description: >-
    ```
 5. 有管理端时 admin live（实现后）：
    ```powershell
-   cd <h5-game-admin>
+   cd <h5-game-admin-yongyan>
    npm run test:e2e:live
    ```
 6. 或一键：
