@@ -83,8 +83,6 @@ flowchart TD
   checkDoc{"【1】用户 - 核对产品文档"}
   preview["【2】AI - 做可点原型"]
   checkUi{"【2】用户 - 核对各视角原型"}
-  askPath{"【3】AI - 要本机仓库路径吗"}
-  humanPath["【3】用户 - 给出后端仓和管理端仓路径"]
   beDev["【3】AI - 开发后端"]
   beTest{"【3】AI - 后端自测通过吗"}
   feDev["【3】AI - 开发玩家前端"]
@@ -101,11 +99,9 @@ flowchart TD
   rules --> product --> checkDoc
   checkDoc -->|要改| product
   checkDoc -->|确认| preview --> checkUi
-  checkUi -->|位置不对或缺按钮| preview
+  checkUi -->|调整原型| preview
   checkUi -->|要改规则| product
-  checkUi -->|继续| askPath
-  askPath -->|是| humanPath --> beDev
-  askPath -->|否| beDev
+  checkUi -->|继续，给出后端仓和管理端仓路径| beDev
   beDev --> beTest
   beTest -->|否，修 BUG| beDev
   beTest -->|是| feDev --> feTest
@@ -144,7 +140,7 @@ flowchart TD
 
 【AI】按 [`skills/h5-game-preview`](skills/h5-game-preview/SKILL.md) 做可点原型。外壳见 [`docs/PREVIEW-UI-SPEC.md`](docs/PREVIEW-UI-SPEC.md)。这一步没有真实请求。
 
-【人工】核对各视角原型，点按钮看下一态。准备厅固定是房主、其他已加入、观众。别的阶段不固定三种。位置不对、缺按钮、多了不该有的元素，直接告诉 AI 改，改到合适再看。回复「确认原型」后进入第 3 步。要改规则就回到第 1 步再确认一次。
+【人工】核对各视角原型，点按钮看下一态。准备厅固定是房主、其他已加入、观众。别的阶段不固定三种。要调整原型，直接告诉 AI 改，改到合适再看。回复「确认原型」后进入第 3 步。要改规则就回到第 1 步再确认一次。
 
 ### 3 三个端各自开发并自测
 
@@ -156,7 +152,7 @@ flowchart TD
 | 玩家前端 | [`h5-game-dev`](skills/h5-game-dev/SKILL.md) | [`h5-game-test`](skills/h5-game-test/SKILL.md) 的模拟测试 | [`docs/TECH-STACK.md`](docs/TECH-STACK.md)，游戏仓 `spec.md` 的 L2 表 |
 | 管理端（§1.1 要时） | [`h5-game-admin`](skills/h5-game-admin/SKILL.md) | 管理端模拟测试 | [`docs/ADMIN-SPEC.md`](docs/ADMIN-SPEC.md) |
 
-【人工】只有被问到本机后端仓、管理端仓路径时才回答。
+【人工】确认继续时一并给出本机后端仓路径。要管理端时同时给出管理端仓路径。
 
 ### 4 真联调
 
