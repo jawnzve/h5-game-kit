@@ -90,6 +90,7 @@ flowchart TD
   needAdmin{"【3】AI - 要管理端吗"}
   adDev["【3】AI - 开发管理端"]
   adTest{"【3】AI - 管理端自测通过吗"}
+  joinReady["【3】要做的自测都通过"]
   live["【4】AI - 跑真联调"]
   liveOk{"【4】AI - 真联调全绿吗"}
   techDone["【4】AI - 技术完成"]
@@ -102,19 +103,27 @@ flowchart TD
   checkUi -->|调整原型| preview
   checkUi -->|要改规则| product
   checkUi -->|继续，给出后端仓和管理端仓路径| beDev
+  checkUi -->|继续，给出后端仓和管理端仓路径| feDev
+  checkUi -->|继续，给出后端仓和管理端仓路径| needAdmin
   beDev --> beTest
   beTest -->|否，修 BUG| beDev
-  beTest -->|是| feDev --> feTest
+  beTest -->|是| joinReady
+  feDev --> feTest
   feTest -->|否，修 BUG| feDev
-  feTest -->|是| needAdmin
-  needAdmin -->|否| live
+  feTest -->|是| joinReady
+  needAdmin -->|否| joinReady
   needAdmin -->|是| adDev --> adTest
   adTest -->|否，修 BUG| adDev
-  adTest -->|是| live
+  adTest -->|是| joinReady
+  joinReady --> live
   live --> liveOk
   liveOk -->|否| beDev
+  liveOk -->|否| feDev
+  liveOk -->|否| needAdmin
   liveOk -->|是| techDone --> sim
   sim -->|不对| beDev
+  sim -->|不对| feDev
+  sim -->|不对| needAdmin
   sim -->|对| productDone
 ```
 
@@ -144,7 +153,7 @@ flowchart TD
 
 ### 3 三个端各自开发并自测
 
-【AI】分成三块做。每一块开发完先自测，失败就修 BUG，通过后再做下一块。三块里要做的都通过之后，才进入第 4 步联调。人不做验收。§1.1 不要管理端时，跳过管理端，玩家前端自测通过后直接联调。
+【AI】后端、玩家前端、管理端三块同时做。每一块开发完自己自测，失败就在这一块修 BUG。要做的几块都通过之后，才进入第 4 步联调。人不做验收。§1.1 不要管理端时，这一块跳过。
 
 | 块 | 开发 | 自测 | 文档 |
 |----|------|------|------|
