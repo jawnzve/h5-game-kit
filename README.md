@@ -76,26 +76,23 @@ h5-game-kit/
 
 ```mermaid
 flowchart TD
-  startNode["【人工】说：帮我建游戏仓库"]
-  askRepo{"【人工】游戏 id、中文名和目录齐了吗"}
-  createRepo["【AI】建游戏仓库"]
-  rules["【人工】1 说出规则、人数、阶段，以及要不要管理端和数据库"]
-  product["【AI】1 写产品文档"]
-  checkDoc{"【人工】1 核对产品文档"}
-  preview["【AI】2 做可点原型"]
-  checkUi{"【人工】2 按该阶段的视角看"}
-  previewDone["【人工】2 确认并停在预览"]
-  dev["【AI】3 写后端、玩家前端和按需管理端，并跑模拟测试"]
-  askPath{"【AI】3 要本机仓库路径吗"}
-  humanPath["【人工】3 给出后端仓和管理端仓路径"]
-  live["【AI】4 跑真联调"]
-  liveOk{"【AI】4 真联调全绿吗"}
-  techDone["【AI】4 技术完成"]
-  sim{"【人工】5 用 sim 打一局看对不对"}
-  productDone["【人工】5 产品完成"]
-  startNode --> askRepo
-  askRepo -->|否| startNode
-  askRepo -->|是| createRepo --> rules
+  startNode["用户 - 说帮我建游戏仓库，并给出游戏 id 和中文名"]
+  createRepo["AI - 建游戏仓库"]
+  rules["【1】用户 - 说出规则、人数、阶段，以及要不要管理端和数据库"]
+  product["【1】AI - 写产品文档"]
+  checkDoc{"【1】用户 - 核对产品文档"}
+  preview["【2】AI - 做可点原型"]
+  checkUi{"【2】用户 - 按该阶段的视角看"}
+  previewDone["【2】用户 - 确认并停在预览"]
+  dev["【3】AI - 写后端、玩家前端和按需管理端，并跑模拟测试"]
+  askPath{"【3】AI - 要本机仓库路径吗"}
+  humanPath["【3】用户 - 给出后端仓和管理端仓路径"]
+  live["【4】AI - 跑真联调"]
+  liveOk{"【4】AI - 真联调全绿吗"}
+  techDone["【4】AI - 技术完成"]
+  sim{"【5】用户 - 用 sim 打一局看对不对"}
+  productDone["【5】用户 - 产品完成"]
+  startNode --> createRepo --> rules
   rules --> product --> checkDoc
   checkDoc -->|要改| product
   checkDoc -->|确认| preview --> checkUi
@@ -120,7 +117,7 @@ flowchart TD
 
 从这里开始。后面的 1 到 5 步都在这个仓库里做。
 
-【人工】在已打开本 KIT 的对话里说：`帮我建游戏仓库。游戏 id 是 my-game，中文名是 <游戏的中文名>，放在 <目录>。` 游戏 id、中文名和目录都要有。缺了哪样，AI 先问哪样。仓库已经有了、只要这套工具时说：`这个仓库已经有了，帮我装上 KIT 工具链。游戏 id 是 my-game。`
+【人工】在已打开本 KIT 的对话里一次说完：`帮我建游戏仓库。游戏 id 是 my-game，中文名是 <游戏的中文名>，放在 <目录>。` 游戏 id 和中文名在这一句里给出，并带上目录。仓库已经有了、只要这套工具时说：`这个仓库已经有了，帮我装上 KIT 工具链。游戏 id 是 my-game。`
 
 【AI】按 [`skills/h5-game-orchestrator`](skills/h5-game-orchestrator/SKILL.md) 建仓，脚本是 [`scripts/new-game.ps1`](scripts/new-game.ps1)。Skill 会一起装上。已有仓库只要工具链时，装进该仓库，脚本是 [`scripts/init-game.ps1`](scripts/init-game.ps1)。
 
@@ -173,7 +170,7 @@ flowchart TD
 帮我建游戏仓库。游戏 id 是 my-game，中文名是 <游戏的中文名>，放在 <目录>。
 ```
 
-游戏 id、中文名和目录都要有。缺了哪样，AI 先问哪样，然后建好仓库。
+游戏 id 和中文名在这一句里给出，并带上目录。AI 接着建仓。
 
 仓库已经有了、只要这套工具时，对 AI 说：
 
