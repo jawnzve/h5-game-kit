@@ -29,8 +29,16 @@
   --kit-btn-primary-text: rgba(0, 0, 0, 1);
   --kit-btn-border: rgba(255, 255, 255, 0.15);
 
-  /* 间距 / 动效 */
+  /* 间距 / 动效。四边由 device-insets 按桥 windowIns 改写；这里是无桥默认值 */
   --kit-shell-padding: 16px;
+  --kit-shell-padding-top: 0px;
+  --kit-shell-padding-right: 16px;
+  --kit-shell-padding-bottom: 20px;
+  --kit-shell-padding-left: 16px;
+  --kit-shell-cancel-top: calc(-1 * var(--kit-shell-padding-top));
+  --kit-shell-cancel-right: calc(-1 * var(--kit-shell-padding-right));
+  --kit-shell-cancel-bottom: calc(-1 * var(--kit-shell-padding-bottom));
+  --kit-shell-cancel-left: calc(-1 * var(--kit-shell-padding-left));
   --kit-transition-fast: 0.15s ease;
   --kit-transition-card: 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }

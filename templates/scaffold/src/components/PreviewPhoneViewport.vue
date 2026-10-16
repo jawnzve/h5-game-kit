@@ -236,5 +236,7 @@ function onPerspectiveChange(e: Event) {
   width: 100%;
   box-sizing: border-box;
   overflow: auto;
+  padding: var(--kit-shell-padding-top) var(--kit-shell-padding-right)
+    var(--kit-shell-padding-bottom) var(--kit-shell-padding-left);
 }
 </style>

@@ -66,7 +66,7 @@
 
 **入口：**
 
-- **App**：`dist/games/<gameId>/app-index.html` — WebView、E2E、④ 远端真接口
+- **App**：`dist/games/<gameId>/app-index.html` — WebView、E2E；③-F 起接远端真接口
 - **Preview**：`dist/preview/preview-index.html` — ② 仅 mock 验收 UI
 
 Playwright `baseURL` 指向 `npm start` 的静态服（默认端口 3100，见 `LOCAL-SERVER-SPEC.md`）。
@@ -139,7 +139,7 @@ Playwright `baseURL` 指向 `npm start` 的静态服（默认端口 3100，见 `
 |----|------|------|
 | 运行时 | `public/core/utils/http-request.js` | Token、签名、`callApi`；依赖 zepto + MD5 + http-config |
 | 运行时 | `public/core/utils/track-log.js` | `window.trackLog`；gameId = `window.__GAME_ID__` |
-| 运行时 | `server-time-sync.js` | `ServerTimeSync`；由 `onAIGameDevice.timestamp` 初始化 |
+| 运行时 | `server-time-sync.js` | `ServerTimeSync`；由 `GET /health` 的 `serverTime` 初始化，不用桥 timestamp |
 | 运行时 | `throttle-utils.js` | `ThrottleUtil.throttleApiCall(key, ms)` |
 | TS 封装 | `src/services/rest.ts`、`track.ts` | REST / 埋点通道。事件怎么报见 skill `h5-game-track`（玩法做完、用户给出埋点表后再做，不进 ①–⑤） |
 | 运行时 | `game-sync.js` | 调度壳；默认时机见 `src/lib/game-sync.ts` |
@@ -226,11 +226,11 @@ Playwright `baseURL` 指向 `npm start` 的静态服（默认端口 3100，见 `
 
 | 版本 | 入口 | 用途 | 数据 |
 |------|------|------|------|
-| **App** | `games/<gameId>/app-index.html` | WebView；**E2E / Loop 只测此入口**；④ 远端 IM/REST | ④ 起真实逻辑 |
-| **Preview** | `preview/preview-index.html` | **仅你人工**确认阶段/状态/视角 UI | mock，**不参与 Playwright** |
+| **App** | `games/<gameId>/app-index.html` | WebView；**E2E / Loop 只测此入口** | ③-F 起接真实 IM/REST |
+| **Preview** | `preview/preview-index.html` | **仅人工**确认阶段/状态/视角 UI | mock，**不参与 Playwright** |
 
 ② `h5-game-preview`：**先实现共用组件**，再交付 Preview（完整 mock 矩阵）+ App 入口（壳，预留 services 钩子）。  
-④ `h5-game-dev`：只改 **App 版**数据流；Preview 保持 mock 供回归 UI。
+③-F `h5-game-dev`：只改 **App 版**数据流；Preview 保持 mock 供回归 UI。
 
 **http-config**：游戏服和资料网关预设固定为当前 local / small-test / audit / prod，见 `LOCAL-SERVER-SPEC.md` §4。新建游戏沿用，不要改成别的项目地址。本机和私网打开页面时，apiBase 指向 `http://<hostname>:4000`。
 

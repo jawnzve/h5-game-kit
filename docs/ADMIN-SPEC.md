@@ -41,11 +41,12 @@
 5. **④ live** admin HTTP + **MySQL 断言**（见 `LIVE-INTEGRATION-SPEC.md`）
 6. **⑤ sim** 可选另开 admin 随手抽验
 
-## 5. 参考实现
+## 5. 文件放哪
 
-| 游戏 | ops | admin 页面 |
-|------|-----|------------|
-| werewords | `docs/games/werewords/ops.md` | `src/pages/werewords/` |
+| 内容 | 位置 |
+|------|------|
+| 运营契约 | 后端仓 `docs/games/<gameId>/ops.md` |
+| 管理页面 | `h5-game-admin-yongyan` 的 `src/pages/<gameId>/` |
 
 ## 6. 自动化验收
 

@@ -2,11 +2,10 @@
 
 ## 0.2.1 — 2026-09-02
 
-### ④ live 工程落地（werewords 首款）
+### ④ live 工程落地（首款游戏）
 
 - **h5-game-server**：`docker-compose.live.yml`、`config.live.docker.yml`（`mysql-test`）
-- **werewords**：`test:e2e:live`、`werewords.live.spec.js`、`run-app-e2e-live.mjs`
-- **h5-game-admin**：`test:e2e:live`、`admin-werewords.live.spec.cjs`
+- 玩家前端与管理端各自提供 `npm run test:e2e:live`。用例留在各自仓库
 - **run-live-integration.ps1**：`profile live` + health 等待 + 强制跑 live（不再 SKIP）
 - **run-live-integration.ps1**：mysql 种子（`docker cp` + `utf8mb4`）、`e2e` 镜像构建
 - **orchestrator**：③ 进度一览模板
@@ -91,7 +90,7 @@
 
 - `ADMIN-SPEC.md` / `WORKFLOW-MODES.md` / `h5-game-admin` skill：补充 Playwright L2（Mock admin API）
 - 新增 `docs/templates/admin-spec.template.md`
-- werewords 参考实现：`h5-game-admin` A01–A09
+- 管理端 Mock 用例按各游戏写在 admin 仓，不在本 kit
 
 ### 版本
 

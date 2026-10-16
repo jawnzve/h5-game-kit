@@ -34,17 +34,53 @@ export function alertDialog(
   title: string,
   message: string,
   buttons: string[] = ['确定'],
-  callback?: (label: string, index: number) => void
-): void {
-  window.showAlert?.(title, message, buttons, callback);
+  callback?: (label: string, index: number) => void,
+  mountRoot?: HTMLElement | null,
+): HTMLElement | undefined {
+  const el = window.showAlert?.(title, message, buttons, callback, mountRoot ?? undefined);
+  return el instanceof HTMLElement ? el : undefined;
 }
 
-export function showGlobalLoading(): void {
+export type AlertDialogOptions = {
+  title: string;
+  message: string;
+  buttons?: string[];
+  callback?: (label: string, index: number) => void;
+  mountRoot?: HTMLElement | null;
+  dismissOnMask?: boolean;
+  errorCode?: string;
+};
+
+export function alertDialogOptions(options: AlertDialogOptions): HTMLElement | undefined {
+  const el = window.showAlert?.({
+    title: options.title,
+    message: options.message,
+    buttons: options.buttons ?? ['确定'],
+    callback: options.callback,
+    mountRoot: options.mountRoot ?? undefined,
+    dismissOnMask: options.dismissOnMask,
+    errorCode: options.errorCode,
+  });
+  return el instanceof HTMLElement ? el : undefined;
+}
+
+export function hideAlertDialog(mountRoot?: HTMLElement | null): void {
+  window.hideAlert?.(mountRoot ?? undefined);
+}
+
+export function showGlobalLoading(message?: string, mountRoot?: HTMLElement | null): void {
+  if (message || mountRoot) {
+    window.showLoading?.({
+      message: message ?? '',
+      mountRoot: mountRoot ?? undefined,
+    });
+    return;
+  }
   window.showLoading?.();
 }
 
-export function hideGlobalLoading(): void {
-  window.hideLoading?.();
+export function hideGlobalLoading(mountRoot?: HTMLElement | null): void {
+  window.hideLoading?.(mountRoot ?? undefined);
 }
 
 /** 供请求层接全局转圈时使用（当前业务未接 web-loading） */

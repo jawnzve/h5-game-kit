@@ -14,6 +14,7 @@ git clone https://github.com/jawnzve/h5-game-kit.git
 ```
 
 **技术栈约定**：Vue 3 + Vite + TypeScript + Pinia — 见 [`docs/TECH-STACK.md`](docs/TECH-STACK.md)。  
+**功能清单**：[`FEATURES.md`](FEATURES.md)（前端、后端分开。怎么接看对应技能）。  
 **工作流**：[`docs/WORKFLOW-MODES.md`](docs/WORKFLOW-MODES.md) · **真联调④**：[`docs/LIVE-INTEGRATION-SPEC.md`](docs/LIVE-INTEGRATION-SPEC.md) · **自研后端**：[`docs/BACKEND-SPEC.md`](docs/BACKEND-SPEC.md) · **管理端**：[`docs/ADMIN-SPEC.md`](docs/ADMIN-SPEC.md)
 
 ## 目录结构
@@ -21,6 +22,7 @@ git clone https://github.com/jawnzve/h5-game-kit.git
 ```
 h5-game-kit/
 ├── VERSION / CHANGELOG.md
+├── FEATURES.md                    # 功能清单（前端 / 后端）
 ├── docs/
 │   ├── WORKFLOW-MODES.md          # ①–⑤ / 预览·完整终点
 │   ├── LIVE-INTEGRATION-SPEC.md   # ④ 真联调自动化
@@ -61,7 +63,6 @@ h5-game-kit/
 ├── templates/scaffold/            # Vite 工程骨架（new-game 拷贝）
 │   ├── public/sim-lobby.html      # ⑤ 多窗 sim（{{gameId}} 占位）
 │   ├── public/core/               # 桥 / http / UI 组件（禁改 hybirdapp-plugin.js）
-│   ├── docs/APP-SYNC-NOTES.md     # ③-F 从 werewords 回拷说明
 │   └── src/lib/throttle.ts, server-time.ts, …
 ├── playwright.config.template.js
 └── package.template.json
@@ -73,28 +74,22 @@ h5-game-kit/
 
 ### 1. 新建游戏仓库
 
-在空目录或新 clone 的游戏仓执行：
+在已打开本 KIT 的对话里对 AI 说：
 
-```powershell
-# <kit-root> = 本仓库 clone 路径；<game-repo> = 游戏仓路径
-& "<kit-root>\scripts\new-game.ps1" `
-  -GameId "my-game" `
-  -GameName "我的游戏" `
-  -Target "<game-repo>" `
-  -InstallSkills
+```
+帮我建游戏仓库。游戏 id 是 my-game，中文名是 <游戏的中文名>，放在 <目录>。
 ```
 
-等价于 **`scaffold-game.ps1`**（Vite + `app.js` + `http-config` + bridge + 双入口）+ **`init-game.ps1`**（Rule、Skill、E2E、docs）。
+游戏 id、中文名和目录都要有。缺了哪样，AI 先问哪样，然后建好仓库。
 
-已有工程只需 Kit 工具链时：
+仓库已经有了、只要这套工具时，对 AI 说：
 
-```powershell
-& "<kit-root>\scripts\init-game.ps1" `
-  -GameId "my-game" `
-  -Target "<game-repo>" `
-  -InstallSkills `
-  -InstallAgentMd
 ```
+这个仓库已经有了，帮我装上 KIT 工具链。游戏 id 是 my-game。
+```
+
+建仓和装工具链时，Skill 会一起装上，不用再单独装。只有仓库里没有技能时才对 AI 说：`帮我把 Skill 装进这个游戏仓库。游戏 id 是 my-game。` 缺游戏 id 或目录时，AI 先问。
+
 ### 2. 开始开发（推荐说法）
 
 在游戏仓对 AI 说：
@@ -105,15 +100,46 @@ h5-game-kit/
 
 由 **`h5-game-orchestrator`** 判断当前步并加载对应 Skill（①→②→③→④→⑤）。
 
-### 3. 安装 Skill（若 init 未加 -InstallSkills）
+### 3. 五步流程与两种终点
 
-| 方式 | 做法 |
-|------|------|
-| **对话 @ 引用** | `@h5-game-kit/skills/h5-game-spec/SKILL.md`（其他 Skill 同理） |
-| **复制到个人** | 复制 `skills/*` → `%USERPROFILE%\.cursor\skills\` |
-| **复制到项目** | 复制 `skills/*` → `<game-repo>/.cursor/skills/` |
+#### 工作流里人要做什么
 
-### 4. 五步流程与两种终点
+AI 按 ① 产品文档、② 可点原型、③ 后端和玩家前端（需要管理端时一并做）并跑通模拟测试、④ 真环境自动联调、⑤ 多人模拟对局往下做。人在下面几个点拍板。没说确认，AI 停在原地。
+
+```mermaid
+flowchart TD
+  startNode[人对AI说建游戏仓库] --> askId{游戏id中文名和目录齐了吗}
+  askId -->|否| startNode
+  askId -->|是| createRepo[AI建仓]
+  createRepo --> rules[人说出规则人数阶段以及要不要管理端和数据库]
+  rules --> product[AI写产品文档]
+  product --> checkDoc{人核对产品文档}
+  checkDoc -->|要改| product
+  checkDoc -->|确认| preview[AI做可点原型]
+  preview --> checkUi{人按该阶段的视角看}
+  checkUi -->|位置不对或缺按钮| preview
+  checkUi -->|要改规则| product
+  checkUi -->|确认并停在预览| previewDone[预览完成]
+  checkUi -->|确认并继续| dev[AI写后端前端和按需管理端并跑模拟测试]
+  dev --> askPath{要本机仓库路径吗}
+  askPath -->|是| humanPath[人给出路径]
+  humanPath --> live[AI跑真联调]
+  askPath -->|否| live
+  live --> liveOk{真联调全绿吗}
+  liveOk -->|否| dev
+  liveOk -->|是| techDone[技术完成]
+  techDone --> sim{人用sim打一局看对不对}
+  sim -->|不对| dev
+  sim -->|对| productDone[产品完成]
+```
+
+- **开工**：人对 AI 说「帮我建游戏仓库」，并给出游戏 id、这款游戏的中文名和目录。缺了哪样，AI 先问哪样。建好后，人说出游戏规则、人数、阶段，以及要不要管理端、要不要数据库。没有这些时，AI 先问，不写产品文档。
+- **① 产品文档写完**：打开 `product.md`，核对玩法、阶段、最少最多人数、返回文案，以及顶栏、座位、踢人、准备底栏是否符合这款游戏。§1.1 里管理端和数据库必须是明确的是或否。文末待确认项要逐条拍板。回复「确认产品文档」后才做原型。只想看界面、暂不接后端时，说明停在预览。
+- **② 原型能点之后**：打开 Preview，按产品文档里该阶段的视角逐个看，点按钮看下一态。准备厅固定是房主、其他已加入、观众。别的阶段不固定三种，加载页可以是全员，身份阶段按那款游戏的身份再加观众。看的是画面和流程，这一步没有真实请求。位置不对、缺按钮、多了不该有的元素，直接告诉 AI 改原型，改到合适再继续看。回复「确认原型」后才写后端和真实接口。要改规则就回到产品文档再确认一次，不在原型里口头改玩法。
+- **③ 和 ④**：人不做验收。AI 写代码并把模拟测试、真联调跑到全绿。只有被问到本机后端仓、管理端仓路径时才回答。④ 需要本机能启动 Docker。全绿才算技术完成。有失败就让 AI 修，不拿去模拟对局里补测。
+- **⑤**：④ 全绿之后，人打开 `sim-lobby.html`，多开几个窗口打一局，看对不对。不对就告诉 AI 改，改完再打。看对了才算产品完成。④ 还没全绿时，这次体验不算正式验收。
+
+两种停法见下面的模式表：预览停在 ② 已确认；完整技术停在 ④ 全绿；完整产品还要 ⑤ 看对了。
 
 | 步 | Skill / 动作 |
 |----|----------------|
@@ -131,7 +157,7 @@ h5-game-kit/
 
 详见 [`docs/WORKFLOW-MODES.md`](docs/WORKFLOW-MODES.md)、[`docs/BACKEND-SPEC.md`](docs/BACKEND-SPEC.md)。
 
-### 5. 本地开发与 Playwright
+### 4. 本地开发与 Playwright
 
 ```powershell
 cd <game-repo>

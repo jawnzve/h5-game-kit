@@ -1,7 +1,7 @@
 # Preview UI 规范（流程 ②）
 
 > **适用**：`h5-game-preview` 阶段；**仅 Preview 入口**，App 版与 Playwright E2E **不**使用本壳。  
-> **参考实现**：`werewords` 仓库 `src/PreviewApp.vue`、`GameLayout.vue`、`lib/preview-mock-controls.ts`。
+> **实现**：脚手架 `templates/scaffold/src/` 里的 Preview 外壳。游戏自己的阶段画面写在该游戏仓，不另找参考仓。
 
 ---
 
@@ -11,10 +11,11 @@
 |------|-------|------|
 | ① | `h5-game-spec` | `product.md` 确认 |
 | **②** | **`h5-game-preview`** | 共用 SFC + **Preview 壳** + App 壳 |
-| ③ | `h5-game-server-yongyan` | 自研后端引擎 + 契约 |
-| ④ | `h5-game-dev` | App 接真数据 |
-| ⑤ | `h5-game-test` | L2 全绿 |
-| ⑥ | — | sim-lobby 人工验收 |
+| ③-S | `h5-game-server` | 自研后端引擎 + 契约 |
+| ③-F | `h5-game-dev` | App 接真数据 |
+| ③ 子门禁 | `h5-game-test` | Mock L2 全绿 |
+| ④ | `h5-game-live-test` | 真联调全绿 |
+| ⑤ | — | sim-lobby 人工验收 |
 
 Preview 用于**人工验收布局与元素**；③ 未齐时可在 ② 结束（预览模式）。
 
@@ -25,7 +26,7 @@ Preview 用于**人工验收布局与元素**；③ 未齐时可在 ② 结束�
 | 入口 | 路径 | 数据 | 测试 |
 |------|------|------|------|
 | **Preview** | `preview/preview-index.html` | Pinia `preview` store，mock | 可选 `scripts/smoke-preview.mjs`；**不进 Playwright L2** |
-| **App** | `games/<gameId>/app-index.html` | Pinia `game` store，④ 接 IM/REST | Playwright L2 |
+| **App** | `games/<gameId>/app-index.html` | Pinia `game` store，③-F 接 IM/REST | Playwright L2 |
 
 共用：`src/stages/*.vue`、`src/components/*`、`data-testid` = `product.md` 元素 ID。
 
@@ -209,10 +210,10 @@ export const PREVIEW_MOCK_BY_STAGE: Partial<Record<StageId, PreviewMockControlId
 | `src/mock/players.ts` | Mock 玩家池（四类昵称样例） |
 | `src/styles/tokens.css` · `actions.css` | 最小设计令牌与按钮/选项基础样式 |
 
-**werewords（完整 ② 示例，含游戏独有 UI）**
+**各游戏自己写（脚手架不提供）**
 
-| 文件 | 说明 |
+| 内容 | 说明 |
 |------|------|
-| `src/components/GameLayout.vue` | Logo / 阶段条 / variant |
-| `src/components/PlayerList.vue` | list / grid |
-| `scripts/smoke-preview.mjs` | ② 冒烟（可选） |
+| 阶段壳 | Logo、阶段条、底栏贴图。按 `product.md` 画，挂到 `GameShell` |
+| 玩家列表 | 一种或多种布局。按 `product.md` 画 |
+| `scripts/smoke-preview.mjs` | ② 冒烟，可选 |

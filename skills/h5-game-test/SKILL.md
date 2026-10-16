@@ -23,7 +23,7 @@ description: >-
 1. `npm run build` + `npm start`
 2. `npm run test:e2e` 或 `scripts/run-e2e.ps1`
 3. **必读** `tests/e2e/last-run.json`
-4. 失败 → 改 `src/` / `tests/`；契约缺口 → **③-S**
+4. 失败 → 改 `src/` / `tests/`；契约缺口 → **③-S**。弱网、结算、房间重建的夹具按 `h5-game-dev` 的约束准备，不要在本技能再抄一遍规则
 5. 全绿 → 确认 ③-S（及 ③-A）子门禁 → 提示 **④ `h5-game-live-test`**
 
 ## 停止条件

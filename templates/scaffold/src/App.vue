@@ -3,6 +3,7 @@ import { provide, ref } from 'vue';
 import { storeToRefs } from 'pinia';
 import GameShell from '@/components/GameShell.vue';
 import LottieCanvas from '@/components/LottieCanvas.vue';
+import MicFloat from '@/components/MicFloat.vue';
 import { GAME_VIEW_MODE_KEY } from '@/composables/useGameView';
 import { TOAST_ROOT_KEY } from '@/lib/ui';
 import { useGameStore } from '@/stores/game';
@@ -24,6 +25,7 @@ const { loading, error } = storeToRefs(game);
       <GameShell />
     </main>
     <LottieCanvas />
+    <MicFloat />
   </div>
 </template>
 
@@ -46,6 +48,9 @@ const { loading, error } = storeToRefs(game);
   min-height: 0;
   display: flex;
   flex-direction: column;
+  box-sizing: border-box;
+  padding: var(--kit-shell-padding-top) var(--kit-shell-padding-right)
+    var(--kit-shell-padding-bottom) var(--kit-shell-padding-left);
 }
 .loading {
   text-align: center;

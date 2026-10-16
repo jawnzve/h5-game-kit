@@ -5,10 +5,10 @@
 
 .EXAMPLE
   & "<kit-root>\scripts\run-live-integration.ps1" `
-    -GameId "werewords" `
-    -ServerRoot "H:\4.zzz\Cursor\html\h5-game-server-yongyan" `
-    -GameRepo "H:\4.zzz\Cursor\html\werewords" `
-    -AdminRoot "H:\4.zzz\Cursor\html\h5-game-admin-yongyan"
+    -GameId "<gameId>" `
+    -ServerRoot "H:\path\h5-game-server-yongyan" `
+    -GameRepo "H:\path\<game-repo>" `
+    -AdminRoot "H:\path\h5-game-admin-yongyan"
 #>
 param(
     [Parameter(Mandatory = $true)]
@@ -52,9 +52,9 @@ function Wait-ApiHealth([string] $Url, [int] $TimeoutSec = 120) {
     throw "Timed out waiting for $Url/health"
 }
 
-function Seed-LiveMySQL([string] $ServerRoot) {
+function Seed-LiveMySQL([string] $ServerRoot, [string] $GameId) {
     $files = @()
-    $initSql = Join-Path $ServerRoot 'docs\sql\werewords_init.sql'
+    $initSql = Join-Path $ServerRoot "docs\sql\${GameId}_init.sql"
     if (Test-Path $initSql) {
         $files += Get-Item $initSql
     }
@@ -63,7 +63,7 @@ function Seed-LiveMySQL([string] $ServerRoot) {
         $files += Get-ChildItem (Join-Path $initDir '*.sql') | Sort-Object Name
     }
     if ($files.Count -eq 0) {
-        Write-Host "Skip mysql seed: no werewords_init.sql or live-mysql-init"
+        Write-Host "Skip mysql seed: no ${GameId}_init.sql or live-mysql-init"
         return
     }
     foreach ($file in $files) {
@@ -92,7 +92,7 @@ try {
     }
 
     Invoke-Step 'mysql seed (idempotent)' {
-        Seed-LiveMySQL $ServerRoot
+        Seed-LiveMySQL $ServerRoot $GameId
     }
 
     Invoke-Step 'server e2e (Go)' {

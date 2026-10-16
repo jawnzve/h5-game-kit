@@ -11,7 +11,7 @@ const { currentStage } = useGameView();
 <template>
   <div class="game-shell" data-testid="game-shell">
     <p class="placeholder">
-      GameShell — 在此挂载各阶段 SFC（见 kit PREVIEW-UI-SPEC / werewords 示例）
+      GameShell — 在此挂载各阶段 SFC（见 kit PREVIEW-UI-SPEC）
     </p>
     <p class="meta">当前阶段：<code>{{ currentStage }}</code></p>
   </div>

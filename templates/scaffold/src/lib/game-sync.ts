@@ -8,21 +8,18 @@ export type SyncHandler = (options?: GameSyncOptions) => void | Promise<void>;
 
 /** product.md § 状态同步策略 — ④ 可按文档关闭某项 */
 export interface SyncTriggerConfig {
-  /** 进页 / 房间就绪后 initialSync（由 ④ 在合适时机调用 triggerInitialSync） */
+  /** 进页 / 房间就绪后 initialSync（③-F 在房间就绪后调用 triggerInitialSync） */
   initial: boolean;
   /** App 回前台 */
   foreground: boolean;
   /** 浏览器 online（断网恢复） */
   reconnect: boolean;
-  /** 倒计时结束未收到 IM 的延迟兜底（需 ④ 显式 startDelayedSyncDetection） */
-  delayed: boolean;
 }
 
 const DEFAULT_TRIGGERS: SyncTriggerConfig = {
   initial: true,
   foreground: true,
   reconnect: true,
-  delayed: false,
 };
 
 let triggerConfig: SyncTriggerConfig = { ...DEFAULT_TRIGGERS };
@@ -58,31 +55,16 @@ export async function triggerInitialSync(): Promise<void> {
   await gameSync()?.initialSync?.();
 }
 
-/** 回前台兜底 */
+/** 回前台兜底。转圈由 setSyncHandler 里的 runWithInGameRecovery 自己画。 */
 export async function triggerForegroundSync(): Promise<void> {
   if (!triggerConfig.foreground) return;
-  await gameSync()?.sync?.({ showLoading: true, silent: true });
+  await gameSync()?.sync?.({ showLoading: false, silent: true });
 }
 
 /** 断网恢复兜底 */
 export async function triggerReconnectSync(): Promise<void> {
   if (!triggerConfig.reconnect) return;
   await gameSync()?.sync?.({ showLoading: false, silent: true });
-}
-
-/** 倒计时结束未收到 IM — product 启用 delayed 后由 ④ 调用 */
-export function startDelayedSyncDetection(delayMs?: number): void {
-  if (!triggerConfig.delayed) return;
-  gameSync()?.startDelayedSyncDetection?.(delayMs);
-}
-
-export function stopDelayedSyncDetection(): void {
-  gameSync()?.stopDelayedSyncDetection?.();
-}
-
-/** 收到 IM 后取消延迟兜底 */
-export function onImReceived(): void {
-  stopDelayedSyncDetection();
 }
 
 /** 手动 sync（按钮失败等场景） */

@@ -65,7 +65,7 @@
   9. **`min()` / `max()`**：先写普通兜底（如 `width: 92%; max-width: 380px` 或 `padding: 16px`），再写带 `min()`/`max()` 的行；行内 style 也勿单独依赖 `min()`（改成 `width` + `maxWidth`）
   10. **同构占位高度**：提问人有输入/芯片、非提问人空占位时，**固定 `height`/`min-height`**（勿只靠内容撑开）；`<input>` 在 iOS 上写死 `height`，并清掉默认 `margin`/`font-family`
   11. **3D 翻牌（旧 iOS）**：场景与内层分别带 `-webkit-perspective` / `-webkit-transform-style: preserve-3d`；正反面都写明确 `transform`（含 `-webkit-`）并用小 `translateZ` 错开；**勿**在面节点上用 `overflow: hidden`（圆角裁切放到内层图）
-- **参考**：ito `compatibility-notes.md`；witchs-poison / aeroplane-chess / event-anniversary 的 `shared-styles` 注释；werewords（2026-09）iOS 14.4 / 安卓 WebView 实机踩坑
+- **参考**：ito `compatibility-notes.md`；witchs-poison / aeroplane-chess / event-anniversary 的 `shared-styles` 注释；2026-09 语音房 H5 实机（iOS 14.4 / 安卓 WebView）
 - **状态**：active
 
 ### L-2026-08-03-01 | ② preview | #preview #toast #multi-viewport

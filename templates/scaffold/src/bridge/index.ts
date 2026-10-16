@@ -1,4 +1,12 @@
-import type { AIGameDeviceInfo, AppBridgeResponse, VoiceRoomInfo } from './types';
+import type {
+  AIGameDeviceInfo,
+  AppBridgeResponse,
+  MicStateInfo,
+  RoomRoleInfo,
+  RoomType,
+  RtcAudioInfo,
+  VoiceRoomInfo,
+} from './types';
 
 function bridge(): Window['hybirdapp'] | undefined {
   return typeof window !== 'undefined' ? window.hybirdapp : undefined;
@@ -46,7 +54,14 @@ export function onIM(callback: (data: unknown) => void): void {
 }
 
 export function onAIGameDevice(callback: (info: AIGameDeviceInfo) => void): void {
-  bridge()?.onAIGameDevice?.(callback);
+  const b = bridge();
+  if (!b?.onAIGameDevice) return;
+  b.onAIGameDevice(callback);
+  const pending = window.__pendingAIGameDevice;
+  if (pending !== undefined) {
+    window.__pendingAIGameDevice = undefined;
+    callback(pending as AIGameDeviceInfo);
+  }
 }
 
 export function onWillEnterForeground(callback: () => void): void {
@@ -55,6 +70,105 @@ export function onWillEnterForeground(callback: () => void): void {
 
 export function onDidEnterBackground(callback: () => void): void {
   bridge()?.didEnterBackground?.(callback);
+}
+
+/* Loong 1.7.10 起的身份 / RTC / 麦克风。低版本不会回调，所以自己限时。有应答（含业务失败）即高版本。 */
+const NEW_BRIDGE_TIMEOUT_MS = 1500;
+const ROOM_TYPE: RoomType = 'chatRoom';
+
+export type BridgeOutcome<T> =
+  | { kind: 'ok'; data: T | null }
+  | { kind: 'error'; errno: number; error?: string }
+  | { kind: 'timeout' };
+
+function isOkErrno(errno: unknown): boolean {
+  return errno === 0 || errno === 200;
+}
+
+async function callLimited<T>(
+  run: (() => Promise<AppBridgeResponse<T>>) | null,
+): Promise<BridgeOutcome<T>> {
+  if (!run) return { kind: 'timeout' };
+
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<BridgeOutcome<T>>((resolve) => {
+    timer = setTimeout(() => resolve({ kind: 'timeout' }), NEW_BRIDGE_TIMEOUT_MS);
+  });
+
+  const call = run()
+    .then<BridgeOutcome<T>>((res) =>
+      isOkErrno(res?.errno)
+        ? { kind: 'ok', data: res?.data ?? null }
+        : { kind: 'error', errno: res?.errno ?? -1, error: res?.error },
+    )
+    .catch<BridgeOutcome<T>>((e) => {
+      const res = e as AppBridgeResponse<T> | undefined;
+      if (res && typeof res.errno === 'number') {
+        return { kind: 'error', errno: res.errno, error: res.error };
+      }
+      return { kind: 'timeout' };
+    });
+
+  const out = await Promise.race([call, timeout]);
+  clearTimeout(timer);
+  return out;
+}
+
+export function queryRoleInRoom(roomId: string): Promise<BridgeOutcome<RoomRoleInfo>> {
+  const b = bridge();
+  const api = b?.queryRoleInRoom;
+  return callLimited(api ? () => api.call(b, roomId, ROOM_TYPE) : null);
+}
+
+export function playRtcAudio(
+  roomId: string,
+  musicId: number,
+  url: string,
+  loop: boolean,
+  volume: number,
+): Promise<BridgeOutcome<RtcAudioInfo>> {
+  const b = bridge();
+  const api = b?.playRtcAudio;
+  return callLimited(
+    api ? () => api.call(b, roomId, ROOM_TYPE, musicId, url, loop ? 1 : 0, 0, volume) : null,
+  );
+}
+
+export function finishRtcAudio(
+  roomId: string,
+  musicId: number,
+): Promise<BridgeOutcome<RtcAudioInfo>> {
+  const b = bridge();
+  const api = b?.finishRtcAudio;
+  return callLimited(api ? () => api.call(b, roomId, ROOM_TYPE, musicId) : null);
+}
+
+export function setRtcAudioVolume(
+  roomId: string,
+  musicId: number,
+  volume: number,
+): Promise<BridgeOutcome<RtcAudioInfo>> {
+  const b = bridge();
+  const api = b?.setRtcAudioVolume;
+  return callLimited(api ? () => api.call(b, roomId, ROOM_TYPE, musicId, volume) : null);
+}
+
+export function queryMicState(roomId: string): Promise<BridgeOutcome<MicStateInfo>> {
+  const b = bridge();
+  const api = b?.queryMicState;
+  return callLimited(api ? () => api.call(b, roomId, ROOM_TYPE) : null);
+}
+
+export function switchMicState(
+  roomId: string,
+  enabled: boolean,
+  voiceMode: number,
+): Promise<BridgeOutcome<MicStateInfo>> {
+  const b = bridge();
+  const api = b?.switchMicState;
+  return callLimited(
+    api ? () => api.call(b, roomId, ROOM_TYPE, enabled ? 1 : 0, voiceMode, 1) : null,
+  );
 }
 
 export async function closeWebView(): Promise<AppBridgeResponse | null> {

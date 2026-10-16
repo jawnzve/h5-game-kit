@@ -66,9 +66,9 @@ docker compose --profile live up -d --build
 ```powershell
 # kit 根目录
 & ".\scripts\run-live-integration.ps1" `
-  -GameId "werewords" `
+  -GameId "<gameId>" `
   -ServerRoot "H:\path\h5-game-server-yongyan" `
-  -GameRepo "H:\path\werewords" `
+  -GameRepo "H:\path\<game-repo>" `
   -AdminRoot "H:\path\h5-game-admin-yongyan"   # 无管理端可省略
 ```
 
@@ -77,10 +77,10 @@ docker compose --profile live up -d --build
 | 仓 | 建议脚本 | 说明 |
 |----|----------|------|
 | `h5-game-server-yongyan` | `docker compose --profile test run --rm e2e` | 已有 |
-| 游戏前端仓 | `npm run test:e2e:live` | werewords：`tests/e2e/werewords.live.spec.js` |
-| `h5-game-admin-yongyan` | `npm run test:e2e:live` | `tests/e2e/admin-werewords.live.spec.cjs` |
+| 游戏前端仓 | `npm run test:e2e:live` | 该游戏仓里的 live 用例 |
+| `h5-game-admin-yongyan` | `npm run test:e2e:live` | 该游戏的 admin live 用例；无管理端则跳过 |
 
-> **v0.2.1**：werewords + admin 已提供 live 用例；server 提供 `docker-compose.live.yml` + `config.live.docker.yml`。
+> server 提供 `docker-compose.live.yml` 与 `config.live.docker.yml`。玩家和管理端的用例写在各自仓库，不在本 kit。
 
 ## 5. 与 ⑤ sim 的分工
 

@@ -3,10 +3,9 @@
  * 统一管理游戏状态同步的触发时机和策略
  * 
  * 支持的同步触发时机：
- * 1. 进入前台时（通过 ServerTimeSync 的回调）
- * 2. 页面加载时（初始同步）
- * 3. 加入游戏失败时
- * 4. 延迟同步检测（倒计时结束后如果没收到IM消息）
+ * 1. 页面加载时（初始同步）
+ * 2. 进入前台、断网恢复（由页面生命周期调用 sync）
+ * 倒计时结束后等 IM，用 src/lib/im-wait-sync.ts，不要用延迟同步检测。
  */
 
 class GameSync {
@@ -27,8 +26,8 @@ class GameSync {
         this.config = {
             // 延迟同步检测时间（毫秒）
             delayedSyncDelay: 2000,
-            // 是否启用延迟同步检测
-            enableDelayedSync: true
+            // 旧的延迟同步检测。等 IM 用 createImWaitSync，这里保持关闭。
+            enableDelayedSync: false
         };
         
         console.log('🎮 GameSync 初始化');

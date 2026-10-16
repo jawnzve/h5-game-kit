@@ -4,7 +4,7 @@
 |------|------|
 | `http-config.js` | 按 hostname 选 apiBase / userApiBase / signKey |
 | `track-log.js` | 埋点；EventTime 优先 `ServerTimeSync.now()` |
-| `server-time-sync.js` | 服务器时间 |
+| `server-time-sync.js` | 服务器时间；由 `GET /health` 写入，不用桥 timestamp |
 | `game-sync.js` | sync 调度壳（通用时机） |
 | `throttle-utils.js` | 防抖 |
 | `../vendor/` | MD5、base64（**已移除** zepto / 旧 `http-request.js`） |

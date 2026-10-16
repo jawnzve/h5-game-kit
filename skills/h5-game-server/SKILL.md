@@ -21,6 +21,10 @@ description: >-
 ## 输出
 
 - `internal/games/<gameId>/` + `docs/games/<gameId>/im.md`、`rest.md`、`fixtures/`
+- 有结算页时：局终立刻清座，阶段回到 `ready`，本局字段清空，并删掉这个房间。不要把 `settle` 存成房间阶段。下一次 `join` 当新房写入，`version` 从 0 计。读到残留的 `settle` 时同样清座回 `ready`。操作接口的 HTTP 回包只表示成败。有人的准备厅或局中 30 分钟没有写入就会过期删房，过期不推 IM，重建后 `version` 也从 0 计。前端怎么钉住见 `h5-game-dev`，这里不重复
+- 第一个入座的是房主；房主离开或被踢后交给还在座、最早入座的下一位。最少人数和最多人数与前端同一对数字
+- 踢人是单独的 `kick`，只在准备阶段。座位效果与准备阶段 `leave` 相同，不记逃跑，并禁 30 秒再加入。不要用 `leave` 代替 `kick`
+- `GET /health` 免签，返回 `serverTime`。这是通用接口，新游戏不要另写一套校时
 - （§1.1 要管理端）`ops.md`、SQL、admin handler
 - （§1.1 要 MySQL）`docs/sql/` 脚本
 - **`go test ./internal/games/<gameId>/... -count=1` 全绿**

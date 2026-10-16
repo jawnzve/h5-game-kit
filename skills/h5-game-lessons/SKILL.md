@@ -71,7 +71,7 @@ description: >-
 
 **唯一真源**：`h5-game-kit/docs/LESSONS.md`（所有 gameId 共用这一份）。
 
-在游戏仓（如 werewords）开发时：
+在游戏仓开发时：
 
 1. 用户说 **「记进工具包 LESSONS」** / **「这是通用坑」**
 2. 过 rubric（跨游戏 + 非显而易见 + 可执行）

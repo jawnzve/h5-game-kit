@@ -12,6 +12,32 @@ export interface VoiceRoomInfo {
   name: string;
 }
 
+/** 语音房内身份（queryRoleInRoom） */
+export type RoomRole = 'owner' | 'admin' | 'member';
+
+export type RoomType = 'normal' | 'chatRoom';
+
+export interface RoomRoleInfo {
+  roomId: string;
+  roomType: RoomType;
+  role: RoomRole;
+}
+
+export interface RtcAudioInfo {
+  roomId: string;
+  roomType: RoomType;
+  musicId: number;
+}
+
+export interface MicStateInfo {
+  roomId: string;
+  roomType: RoomType;
+  /** 1 开启 | 0 关闭 */
+  enabled: number;
+  /** 0 全部频道 | 1 组队频道 */
+  voiceMode: number;
+}
+
 export interface AIGameDeviceInfo {
   timestamp: number;
   windowIns?: {
@@ -28,6 +54,37 @@ export interface HybirdAppBridge {
   copy(textStr: string): Promise<AppBridgeResponse>;
   finish(): Promise<AppBridgeResponse>;
   voiceRoomInfo(): Promise<AppBridgeResponse<VoiceRoomInfo>>;
+
+  /* 以下 @since Loong 1.7.10；低版本收到未知 api 不会回调，调用方必须自己限时 */
+  queryRoleInRoom?(roomId: string, roomType?: RoomType): Promise<AppBridgeResponse<RoomRoleInfo>>;
+  playRtcAudio?(
+    roomId: string,
+    roomType: RoomType,
+    musicId: number,
+    url: string,
+    loop: number,
+    publish: number,
+    volume: number,
+  ): Promise<AppBridgeResponse<RtcAudioInfo>>;
+  finishRtcAudio?(
+    roomId: string,
+    roomType: RoomType,
+    musicId: number,
+  ): Promise<AppBridgeResponse<RtcAudioInfo>>;
+  setRtcAudioVolume?(
+    roomId: string,
+    roomType: RoomType,
+    musicId: number,
+    volume: number,
+  ): Promise<AppBridgeResponse<RtcAudioInfo>>;
+  queryMicState?(roomId: string, roomType?: RoomType): Promise<AppBridgeResponse<MicStateInfo>>;
+  switchMicState?(
+    roomId: string,
+    roomType: RoomType,
+    enabled: number,
+    voiceMode: number,
+    isUserOperate: number,
+  ): Promise<AppBridgeResponse<MicStateInfo>>;
   willEnterForeground(back: () => void): void;
   didEnterBackground(back: () => void): void;
   willResume(back: () => void): void;

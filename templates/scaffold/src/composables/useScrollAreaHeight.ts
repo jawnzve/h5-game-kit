@@ -1,4 +1,5 @@
 import { onMounted, onUnmounted, ref, watch, type Ref } from 'vue';
+import { DEVICE_INSETS_EVENT } from '@/lib/device-insets';
 
 /** 根据容器剩余高度设置 scroll 区域 max-height（配合 flex 一屏布局） */
 export function useScrollAreaHeight(
@@ -30,11 +31,13 @@ export function useScrollAreaHeight(
     if (fixedFooterRef?.value) observer.observe(fixedFooterRef.value);
     measure();
     window.addEventListener('resize', measure);
+    window.addEventListener(DEVICE_INSETS_EVENT, measure);
   });
 
   onUnmounted(() => {
     observer?.disconnect();
     window.removeEventListener('resize', measure);
+    window.removeEventListener(DEVICE_INSETS_EVENT, measure);
   });
 
   watch([scrollRef, containerRef, fixedFooterRef], () => {

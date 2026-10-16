@@ -30,6 +30,10 @@ interface ServerTimeSyncModule {
   startTimer: () => void;
   getRemainingTime: (endTimestamp: number) => number;
   formatTime: (milliseconds: number) => string;
+  getDebugInfo?: () => {
+    baseServerTimestamp?: number;
+    basePerfNow?: number;
+  };
 }
 
 interface ThrottleUtilModule {
@@ -100,10 +104,14 @@ interface Window {
     title: string | Record<string, unknown>,
     message?: string,
     buttons?: string[],
-    callback?: (label: string, index: number) => void
-  ) => void;
-  showLoading?: () => HTMLElement | void;
-  hideLoading?: () => void;
+    callback?: (label: string, index: number) => void,
+    mountRoot?: HTMLElement
+  ) => HTMLElement | void;
+  hideAlert?: (mountRoot?: HTMLElement) => void;
+  showLoading?: (
+    messageOrOptions?: string | { message?: string; mountRoot?: HTMLElement }
+  ) => HTMLElement | void;
+  hideLoading?: (mountRoot?: HTMLElement) => void;
   createInputField?: (options: Record<string, unknown>) => InputFieldHandle;
   validateInputLength?: (
     inputOrField: InputFieldHandle | HTMLInputElement,
@@ -129,6 +137,14 @@ interface Window {
   currentUserId?: number;
   __testIMHandler?: (json: string) => void;
   __gameLog?: Array<Record<string, unknown>>;
+  __deviceInsets?: {
+    top: number;
+    right: number;
+    bottom: number;
+    left: number;
+  };
+  /** app-index.html 早期占位回调暂存的 onAIGameDevice 数据，等业务回调注册后补处理 */
+  __pendingAIGameDevice?: unknown;
 }
 
 declare const md5: (input: string) => string;

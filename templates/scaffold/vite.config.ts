@@ -2,11 +2,13 @@ import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
 import { fileURLToPath, URL } from 'node:url';
 import { printDevEntryUrls } from './vite-plugins/print-dev-entry-urls';
+import { assetPreloadManifestPlugin } from './vite-plugins/asset-preload-manifest';
 
 const gameId = '{{gameId}}';
+const repoRoot = fileURLToPath(new URL('.', import.meta.url));
 
 export default defineConfig({
-  plugins: [vue(), printDevEntryUrls(gameId)],
+  plugins: [vue(), printDevEntryUrls(gameId), assetPreloadManifestPlugin(repoRoot)],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

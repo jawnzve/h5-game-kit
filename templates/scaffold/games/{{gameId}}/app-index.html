@@ -19,7 +19,12 @@
           if (window.hybirdapp.willResume) window.hybirdapp.willResume(empty);
           if (window.hybirdapp.willPause) window.hybirdapp.willPause(empty);
           if (window.hybirdapp.im) window.hybirdapp.im(empty);
-          if (window.hybirdapp.onAIGameDevice) window.hybirdapp.onAIGameDevice(empty);
+          /* App 可能只在加载早期推一次，业务回调注册前先存下来 */
+          if (window.hybirdapp.onAIGameDevice) {
+            window.hybirdapp.onAIGameDevice(function (data) {
+              window.__pendingAIGameDevice = data;
+            });
+          }
         } catch (e) {}
       }
     })();
