@@ -87,7 +87,6 @@ flowchart TD
   beTest{"【3】AI - 后端自测通过吗"}
   feDev["【3】AI - 开发玩家前端"]
   feTest{"【3】AI - 玩家前端自测通过吗"}
-  needAdmin{"【3】AI - 要管理端吗"}
   adDev["【3】AI - 开发管理端"]
   adTest{"【3】AI - 管理端自测通过吗"}
   joinReady["【3】要做的自测都通过"]
@@ -102,28 +101,27 @@ flowchart TD
   checkDoc -->|确认| preview --> checkUi
   checkUi -->|调整原型| preview
   checkUi -->|要改规则| product
-  checkUi -->|继续，给出后端仓和管理端仓路径| beDev
-  checkUi -->|继续，给出后端仓和管理端仓路径| feDev
-  checkUi -->|继续，给出后端仓和管理端仓路径| needAdmin
+  checkUi -->|询问 h5-game-server-yongyan 路径| beDev
+  checkUi -->|询问游戏前端仓路径| feDev
+  checkUi -->|要管理端时询问 h5-game-admin-yongyan 路径| adDev
   beDev --> beTest
   beTest -->|否，修 BUG| beDev
   beTest -->|是| joinReady
   feDev --> feTest
   feTest -->|否，修 BUG| feDev
   feTest -->|是| joinReady
-  needAdmin -->|否| joinReady
-  needAdmin -->|是| adDev --> adTest
+  adDev --> adTest
   adTest -->|否，修 BUG| adDev
   adTest -->|是| joinReady
   joinReady --> live
   live --> liveOk
   liveOk -->|否| beDev
   liveOk -->|否| feDev
-  liveOk -->|否| needAdmin
+  liveOk -->|否| adDev
   liveOk -->|是| techDone --> sim
   sim -->|不对| beDev
   sim -->|不对| feDev
-  sim -->|不对| needAdmin
+  sim -->|不对| adDev
   sim -->|对| productDone
 ```
 
@@ -161,7 +159,7 @@ flowchart TD
 | 玩家前端 | [`h5-game-dev`](skills/h5-game-dev/SKILL.md) | [`h5-game-test`](skills/h5-game-test/SKILL.md) 的模拟测试 | [`docs/TECH-STACK.md`](docs/TECH-STACK.md)，游戏仓 `spec.md` 的 L2 表 |
 | 管理端（§1.1 要时） | [`h5-game-admin`](skills/h5-game-admin/SKILL.md) | 管理端模拟测试 | [`docs/ADMIN-SPEC.md`](docs/ADMIN-SPEC.md) |
 
-【人工】确认继续时一并给出本机后端仓路径。要管理端时同时给出管理端仓路径。
+【人工】三条线分别给出对应仓库的本机路径：后端 `h5-game-server-yongyan`，玩家前端是当前游戏仓，管理端 `h5-game-admin-yongyan`（仅 §1.1 要管理端时）。
 
 ### 4 真联调
 
