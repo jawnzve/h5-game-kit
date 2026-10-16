@@ -115,13 +115,7 @@ flowchart TD
   adTest -->|是| joinReady
   joinReady --> live
   live --> liveOk
-  liveOk -->|否| beDev
-  liveOk -->|否| feDev
-  liveOk -->|否| adDev
   liveOk -->|是| techDone --> sim
-  sim -->|不对| beDev
-  sim -->|不对| feDev
-  sim -->|不对| adDev
   sim -->|对| productDone
 ```
 
@@ -163,11 +157,11 @@ flowchart TD
 
 ### 4 真联调
 
-【AI】按 [`skills/h5-game-live-test`](skills/h5-game-live-test/SKILL.md) 和 [`docs/LIVE-INTEGRATION-SPEC.md`](docs/LIVE-INTEGRATION-SPEC.md) 跑 [`scripts/run-live-integration.ps1`](scripts/run-live-integration.ps1)。全绿才算技术完成。没全绿就回到第 3 步修，不拿去第 5 步补测。本机要能启动 Docker。
+【AI】按 [`skills/h5-game-live-test`](skills/h5-game-live-test/SKILL.md) 和 [`docs/LIVE-INTEGRATION-SPEC.md`](docs/LIVE-INTEGRATION-SPEC.md) 跑 [`scripts/run-live-integration.ps1`](scripts/run-live-integration.ps1)。通过后进入第 5 步人工验收，不回到第 3 步。本机要能启动 Docker。
 
 ### 5 模拟对局
 
-【人工】第 4 步全绿之后，打开脚手架里的 `public/sim-lobby.html`，多开几个窗口打一局，看对不对。本地服约定见 [`docs/LOCAL-SERVER-SPEC.md`](docs/LOCAL-SERVER-SPEC.md)。不对就告诉 AI 改，改完再打。看对了就是游戏开发完成。第 4 步还没全绿时，这次体验不算正式验收。
+【人工】第 4 步通过之后，打开脚手架里的 `public/sim-lobby.html`，多开几个窗口打一局做人工验收。本地服约定见 [`docs/LOCAL-SERVER-SPEC.md`](docs/LOCAL-SERVER-SPEC.md)。看对了就是游戏开发完成。这一步不回到第 3 步。
 
 | 模式 | 条件 | 终点 |
 |------|------|------|
