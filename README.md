@@ -82,30 +82,43 @@ flowchart TD
   product["【1】AI - 写产品文档"]
   checkDoc{"【1】用户 - 核对产品文档"}
   preview["【2】AI - 做可点原型"]
-  checkUi{"【2】用户 - 按该阶段的视角看"}
-  previewDone["【2】用户 - 确认并停在预览"]
-  dev["【3】AI - 写后端、玩家前端和按需管理端，并跑模拟测试"]
+  checkUi{"【2】用户 - 核对各视角原型"}
   askPath{"【3】AI - 要本机仓库路径吗"}
   humanPath["【3】用户 - 给出后端仓和管理端仓路径"]
+  beDev["【3】AI - 开发后端"]
+  beTest{"【3】AI - 后端自测通过吗"}
+  feDev["【3】AI - 开发玩家前端"]
+  feTest{"【3】AI - 玩家前端自测通过吗"}
+  needAdmin{"【3】AI - 要管理端吗"}
+  adDev["【3】AI - 开发管理端"]
+  adTest{"【3】AI - 管理端自测通过吗"}
   live["【4】AI - 跑真联调"]
   liveOk{"【4】AI - 真联调全绿吗"}
   techDone["【4】AI - 技术完成"]
   sim{"【5】用户 - 用 sim 打一局看对不对"}
-  productDone["【5】用户 - 产品完成"]
+  productDone["游戏开发完成"]
   startNode --> createRepo --> rules
   rules --> product --> checkDoc
   checkDoc -->|要改| product
   checkDoc -->|确认| preview --> checkUi
   checkUi -->|位置不对或缺按钮| preview
   checkUi -->|要改规则| product
-  checkUi -->|确认并停在预览| previewDone
-  checkUi -->|确认并继续| dev --> askPath
-  askPath -->|是| humanPath --> live
-  askPath -->|否| live
+  checkUi -->|继续| askPath
+  askPath -->|是| humanPath --> beDev
+  askPath -->|否| beDev
+  beDev --> beTest
+  beTest -->|否，修 BUG| beDev
+  beTest -->|是| feDev --> feTest
+  feTest -->|否，修 BUG| feDev
+  feTest -->|是| needAdmin
+  needAdmin -->|否| live
+  needAdmin -->|是| adDev --> adTest
+  adTest -->|否，修 BUG| adDev
+  adTest -->|是| live
   live --> liveOk
-  liveOk -->|否| dev
+  liveOk -->|否| beDev
   liveOk -->|是| techDone --> sim
-  sim -->|不对| dev
+  sim -->|不对| beDev
   sim -->|对| productDone
 ```
 
@@ -125,24 +138,23 @@ flowchart TD
 
 【AI】按 [`skills/h5-game-spec`](skills/h5-game-spec/SKILL.md) 写 `docs/games/<gameId>/product.md`。格式用 [`docs/templates/product-doc.template.md`](docs/templates/product-doc.template.md)，填法看 [`docs/templates/product-doc.example.md`](docs/templates/product-doc.example.md)。
 
-【人工】打开产品文档，核对玩法、阶段、最少最多人数、返回文案，以及顶栏、座位、踢人、准备底栏是否符合这款游戏。§1.1 里管理端和数据库必须是明确的是或否。文末待确认项要逐条拍板。回复「确认产品文档」后才做原型。只想看界面、暂不接后端时，说明停在预览。
+【人工】打开产品文档，核对玩法、阶段、最少最多人数、返回文案，以及顶栏、座位、踢人、准备底栏是否符合这款游戏。§1.1 里管理端和数据库必须是明确的是或否。文末待确认项要逐条拍板。回复「确认产品文档」后才做原型。
 
 ### 2 可点原型
 
 【AI】按 [`skills/h5-game-preview`](skills/h5-game-preview/SKILL.md) 做可点原型。外壳见 [`docs/PREVIEW-UI-SPEC.md`](docs/PREVIEW-UI-SPEC.md)。这一步没有真实请求。
 
-【人工】按产品文档里该阶段的视角逐个看，点按钮看下一态。准备厅固定是房主、其他已加入、观众。别的阶段不固定三种。位置不对、缺按钮、多了不该有的元素，直接告诉 AI 改，改到合适再看。回复「确认原型」后才写后端和真实接口。要改规则就回到第 1 步再确认一次。确认后也可以停在预览，不往下做。
+【人工】核对各视角原型，点按钮看下一态。准备厅固定是房主、其他已加入、观众。别的阶段不固定三种。位置不对、缺按钮、多了不该有的元素，直接告诉 AI 改，改到合适再看。回复「确认原型」后进入第 3 步。要改规则就回到第 1 步再确认一次。
 
-### 3 开发与模拟测试
+### 3 三个端各自开发并自测
 
-【AI】写代码并把模拟测试跑到全绿。人不做验收。
+【AI】分成三块做。每一块开发完先自测，失败就修 BUG，通过后再做下一块。三块里要做的都通过之后，才进入第 4 步联调。人不做验收。§1.1 不要管理端时，跳过管理端，玩家前端自测通过后直接联调。
 
-| 轨 | 技能 | 文档 |
-|----|------|------|
-| ③-S 后端 | [`h5-game-server`](skills/h5-game-server/SKILL.md) | [`docs/BACKEND-SPEC.md`](docs/BACKEND-SPEC.md) |
-| ③-F 玩家前端 | [`h5-game-dev`](skills/h5-game-dev/SKILL.md) | [`docs/TECH-STACK.md`](docs/TECH-STACK.md) |
-| ③-A 管理端（§1.1 要时） | [`h5-game-admin`](skills/h5-game-admin/SKILL.md) | [`docs/ADMIN-SPEC.md`](docs/ADMIN-SPEC.md) |
-| 子门禁 | [`h5-game-test`](skills/h5-game-test/SKILL.md) | 游戏仓 `spec.md` 的 L2 表 |
+| 块 | 开发 | 自测 | 文档 |
+|----|------|------|------|
+| 后端 | [`h5-game-server`](skills/h5-game-server/SKILL.md) | `go test` | [`docs/BACKEND-SPEC.md`](docs/BACKEND-SPEC.md) |
+| 玩家前端 | [`h5-game-dev`](skills/h5-game-dev/SKILL.md) | [`h5-game-test`](skills/h5-game-test/SKILL.md) 的模拟测试 | [`docs/TECH-STACK.md`](docs/TECH-STACK.md)，游戏仓 `spec.md` 的 L2 表 |
+| 管理端（§1.1 要时） | [`h5-game-admin`](skills/h5-game-admin/SKILL.md) | 管理端模拟测试 | [`docs/ADMIN-SPEC.md`](docs/ADMIN-SPEC.md) |
 
 【人工】只有被问到本机后端仓、管理端仓路径时才回答。
 
@@ -152,7 +164,7 @@ flowchart TD
 
 ### 5 模拟对局
 
-【人工】第 4 步全绿之后，打开脚手架里的 `public/sim-lobby.html`，多开几个窗口打一局，看对不对。本地服约定见 [`docs/LOCAL-SERVER-SPEC.md`](docs/LOCAL-SERVER-SPEC.md)。不对就告诉 AI 改，改完再打。看对了才算产品完成。第 4 步还没全绿时，这次体验不算正式验收。
+【人工】第 4 步全绿之后，打开脚手架里的 `public/sim-lobby.html`，多开几个窗口打一局，看对不对。本地服约定见 [`docs/LOCAL-SERVER-SPEC.md`](docs/LOCAL-SERVER-SPEC.md)。不对就告诉 AI 改，改完再打。看对了就是游戏开发完成。第 4 步还没全绿时，这次体验不算正式验收。
 
 | 模式 | 条件 | 终点 |
 |------|------|------|
