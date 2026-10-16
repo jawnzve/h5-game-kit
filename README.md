@@ -76,6 +76,9 @@ h5-game-kit/
 
 ```mermaid
 flowchart TD
+  startNode["【人工】说：帮我建游戏仓库"]
+  askRepo{"【人工】游戏 id、中文名和目录齐了吗"}
+  createRepo["【AI】建游戏仓库"]
   rules["【人工】1 说出规则、人数、阶段，以及要不要管理端和数据库"]
   product["【AI】1 写产品文档"]
   checkDoc{"【人工】1 核对产品文档"}
@@ -90,6 +93,9 @@ flowchart TD
   techDone["【AI】4 技术完成"]
   sim{"【人工】5 用 sim 打一局看对不对"}
   productDone["【人工】5 产品完成"]
+  startNode --> askRepo
+  askRepo -->|否| startNode
+  askRepo -->|是| createRepo --> rules
   rules --> product --> checkDoc
   checkDoc -->|要改| product
   checkDoc -->|确认| preview --> checkUi
@@ -109,6 +115,14 @@ flowchart TD
 ## 各步在做什么
 
 总控是 [`skills/h5-game-orchestrator`](skills/h5-game-orchestrator/SKILL.md)。门禁和两种停法的全文在 [`docs/WORKFLOW-MODES.md`](docs/WORKFLOW-MODES.md)。
+
+### 建仓
+
+从这里开始。后面的 1 到 5 步都在这个仓库里做。
+
+【人工】在已打开本 KIT 的对话里说：`帮我建游戏仓库。游戏 id 是 my-game，中文名是 <游戏的中文名>，放在 <目录>。` 游戏 id、中文名和目录都要有。缺了哪样，AI 先问哪样。仓库已经有了、只要这套工具时说：`这个仓库已经有了，帮我装上 KIT 工具链。游戏 id 是 my-game。`
+
+【AI】按 [`skills/h5-game-orchestrator`](skills/h5-game-orchestrator/SKILL.md) 建仓，脚本是 [`scripts/new-game.ps1`](scripts/new-game.ps1)。Skill 会一起装上。已有仓库只要工具链时，装进该仓库，脚本是 [`scripts/init-game.ps1`](scripts/init-game.ps1)。
 
 ### 1 产品文档
 
