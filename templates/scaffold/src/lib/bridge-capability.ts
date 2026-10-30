@@ -41,6 +41,7 @@ export const micEnabled = ref(false);
 
 export const roomRole = ref<RoomRole | null>(null);
 
+/** 语音房房主 / 管理员（仅身份桥 role；不含本局 H5 房主） */
 export const canKickPlayers = computed(
   () => roomRole.value === 'owner' || roomRole.value === 'admin',
 );

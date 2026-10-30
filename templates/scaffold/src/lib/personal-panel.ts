@@ -22,7 +22,9 @@ export async function openPlayerPersonalPanel(
   if (previewBridgeMock.value) {
     if (!previewPersonalPanelSupported.value) {
       notify(UPDATE_APP_PERSONAL_PANEL_TOAST, 'error');
+      return;
     }
+    notify('已打开用户面板（Preview）', 'info');
     return;
   }
 

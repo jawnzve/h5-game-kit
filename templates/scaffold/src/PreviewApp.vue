@@ -76,7 +76,7 @@ function stageOptionLabel(stage: StageId): string {
         </label>
         <label>
           <input v-model="previewRoleBridgeSupported" type="checkbox" data-testid="preview-bridge-role" />
-          身份桥（踢人管理员权限）
+          身份桥（踢人）
         </label>
         <label>
           <input
@@ -87,7 +87,7 @@ function stageOptionLabel(stage: StageId): string {
           用户面板桥
         </label>
         <p class="hint">
-          按桥独立开关。关音频走 H5；关麦克风点按钮 toast 更新 App；关身份桥非房主踢人无权限；关面板 toast 更新 App 查看用户面板。
+          按桥独立开关。关身份桥：点踢人 toast「更新APP使用此功能」。开身份桥：模拟语音房 owner 可弹移出确认（本局 H5 房主不行）。关用户面板：toast「更新APP查看用户面板」；开则提示已打开（Preview）。
         </p>
       </fieldset>
 

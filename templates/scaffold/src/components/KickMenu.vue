@@ -20,7 +20,7 @@ const props = defineProps<{
   playerName: string;
   avatarUrl?: string;
   gender?: number;
-  /** 本局游戏房主。语音房房主/管理员由桥探测，不用传。 */
+  /** 已废弃：踢人只认语音房身份桥，本局 H5 房主无踢人权。保留兼容旧调用。 */
   selfIsHost?: boolean;
 }>();
 

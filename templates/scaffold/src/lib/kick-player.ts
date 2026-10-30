@@ -1,10 +1,14 @@
 /**
  * 准备阶段头像菜单（查看面板 + 踢人）与确认框。
- * 菜单样式在 KickMenu.vue。踢人走游戏服 REST，不依赖桥；权限看本局房主或身份桥 role。
+ * 菜单样式在 KickMenu.vue。权限只认语音房身份桥 owner/admin，本局 H5 房主不能踢。
  */
 import { ref, watch } from 'vue';
 import { alertDialog, toast } from '@/lib/ui';
-import { canKickPlayers } from '@/lib/bridge-capability';
+import {
+  bridgeRoleSupported,
+  canKickPlayers,
+  UPDATE_APP_FEATURE_TOAST,
+} from '@/lib/bridge-capability';
 
 export interface KickTarget {
   id: string;
@@ -107,15 +111,20 @@ export function kickConfirmMessage(name: string): string {
 }
 
 /**
- * selfIsHost：本局游戏房主。语音房房主/管理员看 canKickPlayers。
- * 通过后弹出确认框，确认才调用 onConfirm。
+ * 仅语音房 owner/admin（身份桥）。selfIsHost 保留兼容调用方，不再授予踢人权。
+ * 无身份桥 toast 更新 App；有桥非房管 toast 无权限；通过后弹确认。
  */
 export function guardKick(options: {
   name: string;
-  selfIsHost: boolean;
+  selfIsHost?: boolean;
   onConfirm: () => void | Promise<void>;
 }): void {
-  if (!options.selfIsHost && !canKickPlayers.value) {
+  void options.selfIsHost;
+  if (!bridgeRoleSupported.value) {
+    toast(UPDATE_APP_FEATURE_TOAST, 'error');
+    return;
+  }
+  if (!canKickPlayers.value) {
     toast(KICK_NO_PERMISSION_TOAST, 'error');
     return;
   }
