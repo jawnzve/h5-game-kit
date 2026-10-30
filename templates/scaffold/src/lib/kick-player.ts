@@ -32,7 +32,7 @@ export function isKickMenuForViewport(
 
 export const KICK_REJOIN_MS = 30_000;
 export const KICKED_TOAST = '被房主或管理员踢出游戏';
-export const KICK_NO_PERMISSION_TOAST = '只有房主、管理员可以踢人';
+export const KICK_NO_PERMISSION_TOAST = '仅语音房房主、管理员可以踢人';
 
 let kickHandler: ((targetId: string) => void) | null = null;
 

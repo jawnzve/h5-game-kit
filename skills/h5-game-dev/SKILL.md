@@ -1,4 +1,4 @@
----
+﻿---
 name: h5-game-dev
 description: >-
   语音房 H5 流程③-F：Vue3+Vite+TS+Pinia 完整接 IM/REST/sync；契约真源在自研后端仓，前端只读。
@@ -34,7 +34,7 @@ description: >-
 - 采用一条快照只调用 `decideIncomingSnapshot`。不要在产品文档或游戏里再写一套。`source` 为 `im` 或 `sync`。把本地和这条的 `version`、`matchId` 传进去；离开结算后 `settleLeavePending` 传 true。比本地新才采用。更旧的默认丢掉。人走光或局终清座后房间会删掉，下一次加入是新房，`version` 从 0 再计；准备厅挂满 30 分钟无写入也会这样，而且不会推一条过期消息。本地还握着上一局的高 version 时，这条更小的新快照仍要采用：sync 且 `matchId` 不是同一局；IM 是准备阶段回绕，或已经离开结算后的非结算旧包。迟到的 `settle` 继续丢。`apply` 为 false 就丢掉，不要自己再比序号，也不要改本地 version，尤其不要用丢掉的结算包的高 version 盖住重建后的低 version。为 true 时先把 `toasts` 逐条 toast，`kickedUntil` 非空就记下。然后改画面，再 `noteSettleSnapshotApplied(阶段, matchId)`。空 `matchId` 的大厅不要清掉「已离开结算」，新一局带上 `matchId` 再清。结束时刻变了就 `noteEndsAtChanged`。这条 IM 已经采用则调用 `createImWaitSync` 返回的 `stop`。准备厅自己从在座变成不在座、而且 version 变小，吐司用函数给出的「房间已刷新，请重新加入」，不要自动入座。结算钉住、回到首页、再来一局已经入座，不另弹这句
 - 头像上放 `KickMenu`（查看面板 \| 踢人）。准备阶段点他人头像 `openKickSheet`（Preview 带上 `viewportId`）；点自己直接开用户面板。局中/结算点头像开面板（投票选人时仍优先选人）。顶栏用 `GameTopBar`，放在已有四边距的内容区里，不要再加一层顶部间距。规则用 `RulesPopup` 传入条文。设置弹窗自己画外壳，里面放 `SettingsFields` 并传入反馈地址。有音乐才 `registerBgm`，有音效才 `registerSfx`。② 如果另外画了顶栏、准备底栏、规则、设置行、头像菜单、加载页或麦克风，这里删掉自绘的，只留脚手架那一个
 - 页面四边距由 `device-insets` 写入 `--kit-shell-padding-top/right/bottom/left`。上边只给顶栏让开刘海。某一块要横向铺满时，用 `--kit-shell-cancel-left/right` 抵消后再补自己的内边距。弹窗内边距取安全边距和 `--kit-shell-padding`（16px）里较大的那个
-- 桥能力按桥探测（`probeBridgeCapabilities`），不要用高低 App 版本一刀切。无麦克风桥点麦克风 toast「更新APP使用此功能」；无用户面板桥 toast「更新APP查看用户面板」。踢人只认语音房身份桥 owner/admin（本局 H5 房主不能踢）；无身份桥 toast「更新APP使用此功能」，非房管 toast「只有房主、管理员可以踢人」。麦克风没拖过时贴安全区右边，下边是安全下边距再加 80。背景音乐 `registerBgm` 后 `startBgmWhenReady`；关页面前先 `stopBgmForLeave`
+- 桥能力按桥探测（`probeBridgeCapabilities`），不要用高低 App 版本一刀切。无麦克风桥点麦克风 toast「更新APP使用此功能」；无用户面板桥 toast「更新APP查看用户面板」。踢人只认语音房身份桥 owner/admin（本局 H5 房主不能踢）；无身份桥 toast「更新APP使用此功能」，非房管 toast「仅语音房房主、管理员可以踢人」。麦克风没拖过时贴安全区右边，下边是安全下边距再加 80。背景音乐 `registerBgm` 后 `startBgmWhenReady`；关页面前先 `stopBgmForLeave`
 - 结算阶段名用 `settle`。再来一局和结算页加入走 `requestSettleJoin`，回到首页走 `requestSettleHome`，按钮用 `settleExitButtons`。钉住、丢掉、序号从 0 再计，都在上面的 `decideIncomingSnapshot` 那条，不要再写一遍。`start` / `leave` / `join` 返回未入座时 force sync，不要只 toast 接口原文
 - 返回：观众、加载页、结算页直接关页，不发 `leave`。准备阶段已入座先确认，确认后 `leave` 离座并关页，不记逃跑。局中已入座且未逃跑先确认，确认后 `leave` 并记逃跑。确认框用 `alertDialog`，标题和副文案只抄该游戏 `product.md` §2.8，不要自己编。底栏「离开游戏 / 取消准备」只离座，不关页
 - `?e2e=1` 钩子；更新 `spec.md` L2 表
