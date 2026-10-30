@@ -55,7 +55,7 @@ export interface HybirdAppBridge {
   finish(): Promise<AppBridgeResponse>;
   voiceRoomInfo(): Promise<AppBridgeResponse<VoiceRoomInfo>>;
 
-  /* 以下 @since Loong 1.7.10；低版本收到未知 api 不会回调，调用方必须自己限时 */
+  /* 以下较新桥；老 App 收到未知 api 不会回调，调用方必须自己限时 */
   queryRoleInRoom?(roomId: string, roomType?: RoomType): Promise<AppBridgeResponse<RoomRoleInfo>>;
   playRtcAudio?(
     roomId: string,
@@ -84,7 +84,16 @@ export interface HybirdAppBridge {
     enabled: number,
     voiceMode: number,
     isUserOperate: number,
+    /** 1 发 IM | 0 不发 */
+    needSendIm?: number,
   ): Promise<AppBridgeResponse<MicStateInfo>>;
+  /** 打开用户面板 */
+  personalPanel?(
+    userId: string,
+    userInfo: string,
+    from: string,
+    followSource: number,
+  ): Promise<AppBridgeResponse<unknown>>;
   willEnterForeground(back: () => void): void;
   didEnterBackground(back: () => void): void;
   willResume(back: () => void): void;

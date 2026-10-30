@@ -84,8 +84,8 @@
 
 ### L-2026-10-14-01 | ③-F dev | #bridge #audio #webview
 
-- **现象**：高版本 App 里，页面切到后台或关闭后，经桥播放的背景音乐还在响
-- **根因**：高版本不会在进后台或关 WebView 时自己停掉 `playRtcAudio`。要停必须由 H5 调 `finishRtcAudio`
+- **现象**：有 RTC 音频桥时，页面切到后台或关闭后，经桥播放的背景音乐还在响
+- **根因**：App 不会在进后台或关 WebView 时自己停掉 `playRtcAudio`。要停必须由 H5 调 `finishRtcAudio`
 - **避免**：背景音乐在 `didEnterBackground` 和关闭页面前调用 `finishRtcAudio`；不要因此把用户的音乐开关关掉。回到前台时，开关仍开着再重新播放，并先等上一次 `finishRtcAudio` 结束，避免晚到的停止把刚播的音乐停掉。点击音效、旁白是否一起停由各游戏自己定
 - **状态**：active
 

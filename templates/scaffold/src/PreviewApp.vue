@@ -6,12 +6,20 @@ import PreviewDevicePanel from '@/components/PreviewDevicePanel.vue';
 import PreviewMockPanel from '@/components/PreviewMockPanel.vue';
 import PreviewPhoneViewport from '@/components/PreviewPhoneViewport.vue';
 import PreviewViewportPanel from '@/components/PreviewViewportPanel.vue';
+import {
+  previewBridgeMock,
+  previewMicBridgeSupported,
+  previewPersonalPanelSupported,
+  previewRoleBridgeSupported,
+  previewRtcAudioSupported,
+} from '@/lib/bridge-capability';
 import { previewPhoneStyle } from '@/lib/preview-devices';
 import { previewMockControlsForStage } from '@/lib/preview-mock-controls';
 import { usePreviewStore } from '@/stores/preview';
 import { ALL_STAGES, STAGE_LABELS, type StageId } from '@/types/game';
 
 const gameName = '{{gameName}}';
+previewBridgeMock.value = true;
 const preview = usePreviewStore();
 const {
   currentStage,
@@ -54,6 +62,33 @@ function stageOptionLabel(stage: StageId): string {
       <fieldset class="panel-group">
         <legend>视口</legend>
         <PreviewViewportPanel />
+      </fieldset>
+
+      <fieldset class="panel-group" data-testid="preview-bridge-caps">
+        <legend>App 桥能力</legend>
+        <label>
+          <input v-model="previewRtcAudioSupported" type="checkbox" data-testid="preview-bridge-rtc-audio" />
+          RTC 音频桥
+        </label>
+        <label>
+          <input v-model="previewMicBridgeSupported" type="checkbox" data-testid="preview-bridge-mic" />
+          麦克风桥
+        </label>
+        <label>
+          <input v-model="previewRoleBridgeSupported" type="checkbox" data-testid="preview-bridge-role" />
+          身份桥（踢人管理员权限）
+        </label>
+        <label>
+          <input
+            v-model="previewPersonalPanelSupported"
+            type="checkbox"
+            data-testid="preview-bridge-personal-panel"
+          />
+          用户面板桥
+        </label>
+        <p class="hint">
+          按桥独立开关。关音频走 H5；关麦克风点按钮 toast 更新 App；关身份桥非房主踢人无权限；关面板 toast 更新 App 查看用户面板。
+        </p>
       </fieldset>
 
       <fieldset class="panel-group">

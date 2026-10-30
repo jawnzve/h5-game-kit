@@ -6,7 +6,11 @@
 import { computed, provide, ref, toRef, watch } from 'vue';
 import GameShell from '@/components/GameShell.vue';
 import LottieCanvas from '@/components/LottieCanvas.vue';
-import { GAME_VIEW_MODE_KEY, PREVIEW_PERSPECTIVE_KEY } from '@/composables/useGameView';
+import {
+  GAME_VIEW_MODE_KEY,
+  PREVIEW_PERSPECTIVE_KEY,
+  PREVIEW_VIEWPORT_ID_KEY,
+} from '@/composables/useGameView';
 import { usePreviewView } from '@/composables/usePreviewView';
 import {
   labelForPreviewPerspective,
@@ -37,6 +41,7 @@ const perspectiveRef = toRef(props, 'perspective');
 
 provide(GAME_VIEW_MODE_KEY, 'preview');
 provide(PREVIEW_PERSPECTIVE_KEY, perspectiveRef);
+provide(PREVIEW_VIEWPORT_ID_KEY, props.viewportId);
 
 const phoneRef = ref<HTMLElement | null>(null);
 provide(TOAST_ROOT_KEY, phoneRef);

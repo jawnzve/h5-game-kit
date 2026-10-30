@@ -28,8 +28,9 @@ description: >-
 - **外壳**：`docs/PREVIEW-UI-SPEC.md`
 - Pinia preview store：阶段跳转 + mock 状态
 - **不**调用 REST/IM
+- §1.1 要跨语音房匹配时，准备阶段放出脚手架里的匹配按钮和弹窗，只用本地假数据。观众视口也显示弹窗，「加入游戏」和房主的「开始游戏」都留着，点到提示「正在匹配中，稍后再试」。房主离座关掉匹配；其他玩家离座后弹窗留着并拿掉这个人，该视口变成观众。规则见 `docs/MATCH-SPEC.md`
 - 顶栏放在手机内容区里。内容区已有四边距，上边距就是顶栏让开刘海的位置，不要再加一层
-- 共用壳直接用脚手架，Preview 只喂 mock，不发请求：顶栏 `GameTopBar`、准备底栏 `ReadyFooter`、规则 `RulesPopup`、设置外壳自画且里面放 `SettingsFields`、头像 `KickMenu`、加载 `LoadingProgress` 与 `LoadingFail`。麦克风用已有的 `MicFloat`，不要再做一个。没拖过时右边贴安全右边距，下边是安全下边距再加 80。按钮点了直接进 mock 的下一态，不要画「开始中...」这类请求中文案，也不要置灰
+- 共用壳直接用脚手架，Preview 只喂 mock，不发请求：顶栏 `GameTopBar`、准备底栏 `ReadyFooter`、规则 `RulesPopup`、设置外壳自画且里面放 `SettingsFields`、头像 `KickMenu`（查看面板 \| 踢人）、加载 `LoadingProgress` 与 `LoadingFail`。麦克风用已有的 `MicFloat`，不要再做一个。没拖过时右边贴安全右边距，下边是安全下边距再加 80。侧栏「App 桥能力」按桥独立开关，不要用单一「高版本」勾选。`openKickSheet` 带上本视口 `viewportId`，避免多手机壳串菜单。按钮点了直接进 mock 的下一态，不要画「开始中...」这类请求中文案，也不要置灰
 
 ### App 版（② 仅壳）
 

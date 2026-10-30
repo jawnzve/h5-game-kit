@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue';
 import { toast } from '@/lib/ui';
 import {
-  isHighAppBridge,
+  bridgeMicAvailable,
   micEnabled,
   setMicEnabled,
   showMicSwitch,
@@ -78,7 +78,7 @@ function onClick() {
     micSuppressClick = false;
     return;
   }
-  if (!isHighAppBridge.value) {
+  if (!bridgeMicAvailable.value) {
     toast(UPDATE_APP_FEATURE_TOAST, 'error');
     return;
   }

@@ -64,7 +64,7 @@ export function setSfxVolumePercent(value: number): void {
   sfxVolumePercent.value = clampAudioPercent(value);
 }
 
-/** 桥探测结束后套用默认音量。force 用于 Preview 手动切换高低版本。 */
+/** 桥探测结束后套用默认音量。force 用于 Preview 手动切换音频桥。 */
 export function applyAudioDefaultsForBridge(hasAudioBridge: boolean, force = false): void {
   if (userAdjusted && !force) return;
   const percent = hasAudioBridge ? AUDIO_DEFAULT_PERCENT_BRIDGE : AUDIO_DEFAULT_PERCENT_H5;

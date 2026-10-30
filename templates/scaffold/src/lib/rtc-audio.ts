@@ -1,5 +1,5 @@
 /**
- * 高版本把音频交给 App 的 RTC 播放器。
+ * 有 RTC 音频桥时把音频交给 App 的原生播放器。
  * 同一个 musicId 同时只播一条，所以每个文件地址固定一个 id。publish 恒为 0，只在本机播。
  */
 import { finishRtcAudio, playRtcAudio, setRtcAudioVolume } from '@/bridge';

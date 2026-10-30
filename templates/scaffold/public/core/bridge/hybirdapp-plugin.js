@@ -298,6 +298,263 @@
 		return this.bridge.run(data);
 	};
 
+	/**
+	 * 查询当前用户在房间内的身份
+	 * @since Loong 1.7.10
+	 * @public
+	 * @method queryRoleInRoom
+	 * @param {string} roomId 房间id
+	 * @param {string} roomType 房间类型 normal 普通房间 | chatRoom 语聊房
+	 * @returns {Promise<AppResponse>}
+	 * @memberof AppServices
+	 * @description
+	 * 回调参数：
+	 * @example
+	 * {
+	 *   errno: (integer), // 0 成功 | 1 失败（如果当前 App 不在指定的房间，会出现失败）
+	 *   error: (string),
+	 *   data: {
+	 *     roomId: (string), // 房间id
+	 *     roomType: (string), // 房间类型 normal 普通房间 | chatRoom 语聊房
+	 *     role: (string) // owner 房主 | admin 管理员 | member 用户
+	 *   }
+	 * }
+	 */
+	HybirdAppService.prototype.queryRoleInRoom = function (roomId, roomType) {
+		var data = {
+			api: 'com.heartgo.loong.queryRoleInRoom',
+			data: {
+				roomId: roomId,
+				roomType: roomType || 'chatRoom',
+			},
+		};
+		return this.bridge.run(data);
+	};
+
+	/**
+	 * 播放音频
+	 * @since Loong 1.7.10
+	 * @public
+	 * @method playRtcAudio
+	 * @param {string} roomId 房间id
+	 * @param {string} roomType 房间类型 normal 普通房间 | chatRoom 语聊房
+	 * @param {number} musicId 音频id 同一个id同时只能播放1个音频，开始播放后所有操作都依赖于音频id
+	 * @param {string} url 音频url
+	 * @param {number} loop 是否循环播放 0 不循环 | 1 循环
+	 * @param {number} publish 是否发布到群组 0 不发布 | 1 发布
+	 * @param {number} volume 播放音量 0-100
+	 * @returns {Promise<AppResponse>}
+	 * @memberof AppServices
+	 * @description
+	 * 如果当前用户不是席位用户，播放音频无法进行发布
+	 * 回调参数：
+	 * @example
+	 * {
+	 *   errno: (integer), // 0 成功 | 1 失败（如果当前 App 没有 rtc 模块，会返回失败，此时需要 web 自己进行播放）
+	 *   error: (string),
+	 *   data: {
+	 *     roomId: (string), // 房间id
+	 *     roomType: (string), // 房间类型 normal 普通房间 | chatRoom 语聊房
+	 *     musicId: (integer) // 音频id
+	 *   }
+	 * }
+	 */
+	HybirdAppService.prototype.playRtcAudio = function (roomId, roomType, musicId, url, loop, publish, volume) {
+		var data = {
+			api: 'com.heartgo.loong.playRtcAudio',
+			data: {
+				roomId: roomId,
+				roomType: roomType || 'chatRoom',
+				musicId: musicId,
+				url: url,
+				loop: loop,
+				publish: publish,
+				volume: volume,
+			},
+		};
+		return this.bridge.run(data);
+	};
+
+	/**
+	 * 停止音频
+	 * @since Loong 1.7.10
+	 * @public
+	 * @method finishRtcAudio
+	 * @param {string} roomId 房间id
+	 * @param {string} roomType 房间类型 normal 普通房间 | chatRoom 语聊房
+	 * @param {number} musicId 音频id 同一个id同时只能播放1个音频，开始播放后所有操作都依赖于音频id
+	 * @returns {Promise<AppResponse>}
+	 * @memberof AppServices
+	 * @description
+	 * 回调参数：
+	 * @example
+	 * {
+	 *   errno: (integer), // 0 成功 | 1 失败（如果当前 App 没有 rtc 模块，会返回失败，此时需要 web 自己进行播放）
+	 *   error: (string),
+	 *   data: {
+	 *     roomId: (string), // 房间id
+	 *     roomType: (string), // 房间类型 normal 普通房间 | chatRoom 语聊房
+	 *     musicId: (integer) // 音频id
+	 *   }
+	 * }
+	 */
+	HybirdAppService.prototype.finishRtcAudio = function (roomId, roomType, musicId) {
+		var data = {
+			api: 'com.heartgo.loong.finishRtcAudio',
+			data: {
+				roomId: roomId,
+				roomType: roomType || 'chatRoom',
+				musicId: musicId,
+			},
+		};
+		return this.bridge.run(data);
+	};
+
+	/**
+	 * 修改音频音量
+	 * @since Loong 1.7.10
+	 * @public
+	 * @method setRtcAudioVolume
+	 * @param {string} roomId 房间id
+	 * @param {string} roomType 房间类型 normal 普通房间 | chatRoom 语聊房
+	 * @param {number} musicId 音频id 同一个id同时只能播放1个音频，开始播放后所有操作都依赖于音频id
+	 * @param {number} volume 播放音量 0-100
+	 * @returns {Promise<AppResponse>}
+	 * @memberof AppServices
+	 * @description
+	 * 回调参数：
+	 * @example
+	 * {
+	 *   errno: (integer), // 0 成功 | 1 失败（如果当前 App 没有 rtc 模块，会返回失败，此时需要 web 自己进行播放）
+	 *   error: (string),
+	 *   data: {
+	 *     roomId: (string), // 房间id
+	 *     roomType: (string), // 房间类型 normal 普通房间 | chatRoom 语聊房
+	 *     musicId: (integer) // 音频id（对应传入的 musicId）
+	 *   }
+	 * }
+	 */
+	HybirdAppService.prototype.setRtcAudioVolume = function (roomId, roomType, musicId, volume) {
+		var data = {
+			api: 'com.heartgo.loong.setRtcAudioVolume',
+			data: {
+				roomId: roomId,
+				roomType: roomType || 'chatRoom',
+				musicId: musicId,
+				volume: volume,
+			},
+		};
+		return this.bridge.run(data);
+	};
+
+	/**
+	 * 获取当前麦克风状态
+	 * @since Loong 1.7.10
+	 * @public
+	 * @method queryMicState
+	 * @param {string} roomId 房间id
+	 * @param {string} roomType 房间类型 normal 普通房间 | chatRoom 语聊房
+	 * @returns {Promise<AppResponse>}
+	 * @memberof AppServices
+	 * @description
+	 * 回调参数：
+	 * @example
+	 * {
+	 *   errno: (integer), // 0 成功 | 1 失败（如果当前不是席位用户，会报出错误）
+	 *   error: (string),
+	 *   data: {
+	 *     roomId: (string), // 房间id
+	 *     roomType: (string), // 房间类型 normal 普通房间 | chatRoom 语聊房
+	 *     enabled: (integer), // 1 开启 | 0 关闭
+	 *     voiceMode: (integer) // 0 全部频道 | 1 组队频道
+	 *   }
+	 * }
+	 */
+	HybirdAppService.prototype.queryMicState = function (roomId, roomType) {
+		var data = {
+			api: 'com.heartgo.loong.queryMicState',
+			data: {
+				roomId: roomId,
+				roomType: roomType || 'chatRoom',
+			},
+		};
+		return this.bridge.run(data);
+	};
+
+	/**
+	 * 切换麦克风状态
+	 * @since Loong 1.7.10
+	 * @public
+	 * @method switchMicState
+	 * @param {string} roomId 房间id
+	 * @param {string} roomType 房间类型 normal 普通房间 | chatRoom 语聊房
+	 * @param {number} enabled 1 开启 | 0 关闭
+	 * @param {number} voiceMode 0 全部频道 | 1 组队频道
+	 * @param {number} isUserOperate 是否是用户操作 0 不是 | 1 是
+	 * @param {number} needSendIm 是否需要发送 IM 0 不是 | 1 是（@since Loong 1.7.36）
+	 * @returns {Promise<AppResponse>}
+	 * @memberof AppServices
+	 * @description
+	 * 回调参数：
+	 * @example
+	 * {
+	 *   errno: (integer), // 0 成功 | 1 失败（如果当前不是席位用户，会报出错误）
+	 *   error: (string),
+	 *   data: {
+	 *     roomId: (string), // 房间id
+	 *     roomType: (string), // 房间类型 normal 普通房间 | chatRoom 语聊房
+	 *     enabled: (integer), // 1 开启 | 0 关闭
+	 *     voiceMode: (integer) // 0 全部频道 | 1 组队频道
+	 *   }
+	 * }
+	 */
+	HybirdAppService.prototype.switchMicState = function (roomId, roomType, enabled, voiceMode, isUserOperate, needSendIm) {
+		var data = {
+			api: 'com.heartgo.loong.switchMicState',
+			data: {
+				roomId: roomId,
+				roomType: roomType || 'chatRoom',
+				enabled: enabled,
+				voiceMode: voiceMode || 0,
+				isUserOperate: isUserOperate,
+				needSendIm: needSendIm,
+			},
+		};
+		return this.bridge.run(data);
+	};
+
+	/**
+	 * 打开用户面板
+	 * @since Loong 1.7.36
+	 * @public
+	 * @method personalPanel
+	 * @param {string} userId 用户id
+	 * @param {string} userInfo 用户的信息 json 字符串
+	 * @param {string} from 当前用户面板打开的页面的来源
+	 * @param {number} followSource 当前用户关注来源
+	 * @returns {Promise<AppResponse>}
+	 * @memberof AppServices
+	 * @description
+	 * 回调参数：
+	 * @example
+	 * {
+	 *   errno: (integer), // 0 成功 | 1 失败（如果当前不是席位用户，会报出错误）
+	 *   error: (string)
+	 * }
+	 */
+	HybirdAppService.prototype.personalPanel = function (userId, userInfo, from, followSource) {
+		var data = {
+			api: 'com.heartgo.loong.personalPanel',
+			data: {
+				userId: userId,
+				userInfo: typeof userInfo === 'string' ? userInfo : JSON.stringify(userInfo || {}),
+				from: from,
+				followSource: followSource,
+			},
+		};
+		return this.bridge.run(data);
+	};
+
 	// 分割线，以下是web的方法======================================================================
 
 	/**

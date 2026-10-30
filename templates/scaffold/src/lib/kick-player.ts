@@ -1,17 +1,30 @@
 /**
- * 踢人菜单和确认框。菜单样式在 KickMenu.vue，各游戏把头像点击接到 openKickSheet。
- * 先看权限，再看版本：低版本有权限也只提示更新 App。
+ * 准备阶段头像菜单（查看面板 + 踢人）与确认框。
+ * 菜单样式在 KickMenu.vue。踢人走游戏服 REST，不依赖桥；权限看本局房主或身份桥 role。
  */
 import { ref, watch } from 'vue';
 import { alertDialog, toast } from '@/lib/ui';
-import { canKickPlayers, isHighAppBridge, UPDATE_APP_FEATURE_TOAST } from '@/lib/bridge-capability';
+import { canKickPlayers } from '@/lib/bridge-capability';
 
 export interface KickTarget {
   id: string;
   name: string;
+  avatarUrl?: string;
+  gender?: number;
+  /** Preview 多视口：只在该 viewport 显示；App 不传 */
+  viewportId?: string;
 }
 
 export const kickTarget = ref<KickTarget | null>(null);
+
+export function isKickMenuForViewport(
+  target: KickTarget | null | undefined,
+  viewportId: string,
+): boolean {
+  if (!target) return false;
+  if (target.viewportId == null || target.viewportId === '') return true;
+  return target.viewportId === viewportId;
+}
 
 export const KICK_REJOIN_MS = 30_000;
 export const KICKED_TOAST = '被房主或管理员踢出游戏';
@@ -38,7 +51,12 @@ export function closeKickSheet(): void {
 
 /** 再点同一个人则收起。 */
 export function toggleKickSheet(target: KickTarget): void {
-  if (kickTarget.value?.id === target.id) {
+  if (
+    kickTarget.value?.id === target.id &&
+    (target.viewportId == null ||
+      target.viewportId === '' ||
+      kickTarget.value.viewportId === target.viewportId)
+  ) {
     kickTarget.value = null;
     return;
   }
@@ -99,10 +117,6 @@ export function guardKick(options: {
 }): void {
   if (!options.selfIsHost && !canKickPlayers.value) {
     toast(KICK_NO_PERMISSION_TOAST, 'error');
-    return;
-  }
-  if (!isHighAppBridge.value) {
-    toast(UPDATE_APP_FEATURE_TOAST, 'error');
     return;
   }
   alertDialog('移出玩家', kickConfirmMessage(options.name), ['取消', '确认移出'], (label, index) => {

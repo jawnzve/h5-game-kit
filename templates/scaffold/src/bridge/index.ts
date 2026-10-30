@@ -72,7 +72,7 @@ export function onDidEnterBackground(callback: () => void): void {
   bridge()?.didEnterBackground?.(callback);
 }
 
-/* Loong 1.7.10 起的身份 / RTC / 麦克风。低版本不会回调，所以自己限时。有应答（含业务失败）即高版本。 */
+/* 较新 App 桥（身份 / RTC / 麦克风 / 用户面板等）。老 App 不会回调，所以自己限时。按桥独立判断是否支持。 */
 const NEW_BRIDGE_TIMEOUT_MS = 1500;
 const ROOM_TYPE: RoomType = 'chatRoom';
 
@@ -166,8 +166,24 @@ export function switchMicState(
 ): Promise<BridgeOutcome<MicStateInfo>> {
   const b = bridge();
   const api = b?.switchMicState;
+  /* needSendIm=0：不发麦序 IM */
   return callLimited(
-    api ? () => api.call(b, roomId, ROOM_TYPE, enabled ? 1 : 0, voiceMode, 1) : null,
+    api ? () => api.call(b, roomId, ROOM_TYPE, enabled ? 1 : 0, voiceMode, 1, 0) : null,
+  );
+}
+
+/** 打开用户面板。userInfo 传对象或 JSON 字符串。 */
+export function openPersonalPanel(
+  userId: string,
+  userInfo: Record<string, unknown> | string = {},
+  from = 'h5-game',
+  followSource = 0,
+): Promise<BridgeOutcome<unknown>> {
+  const b = bridge();
+  const api = b?.personalPanel;
+  const info = typeof userInfo === 'string' ? userInfo : JSON.stringify(userInfo ?? {});
+  return callLimited(
+    api ? () => api.call(b, userId, info, from, followSource) : null,
   );
 }
 

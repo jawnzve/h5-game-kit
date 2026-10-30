@@ -33,7 +33,7 @@ description: >-
 
 `h5-game-server-yongyan` 未齐且用户暂不开发后端 → 可停在 **预览终点（② 已确认）**。
 
-**基础设施判断**：product **§1.1**「是否需要管理端」= 是 → ③ 含 **③-A** + ④ 含 admin live；「是否需要 MySQL」= 是 → ③-S 含 SQL + ④ 含 `mysql-test` 与查库断言。
+**基础设施判断**：product **§1.1**「是否需要管理端」= 是 → ③ 含 **③-A** + ④ 含 admin live；「是否需要 MySQL」= 是 → ③-S 含 SQL + ④ 含 `mysql-test` 与查库断言；「是否跨语音房匹配」= 是 → 按 `docs/MATCH-SPEC.md` 接线，不另写队列。匹配本身不加管理端。
 
 ## ③ 进度一览（向用户汇报时建议附带）
 
