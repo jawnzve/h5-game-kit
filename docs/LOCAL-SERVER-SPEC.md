@@ -54,11 +54,12 @@
 | 规则引擎 | 按 hostname：私网/`localhost` → **`local`**（apiBase `http://<hostname>:4000`）；`.small-test` / 审核域名 / 正式域 → 对应远端 |
 | 审核域名 | hostname 含 `.audit` 或 `-audit.` 都是 audit，且先于正式域判断。只认 `.audit` 时，`xxx-audit.qniqni.com` 会落到 prod |
 | 强制 | `?http_env=local\|small-test\|audit\|prod` |
-| **apiBase / userApiBase** | 见下方地址表。新建游戏沿用，不要改成别的项目地址 |
+| **apiBase** | 见下方地址表。新建游戏沿用，不要改成别的项目地址 |
+| **userApiBase** | 地址表留着对照。玩家页不再用它查资料，由游戏服按环境去查 |
 | **本地联调** | 浏览器打开 `localhost` 或私网 IP 时走 `local`，连同机 Docker 后端；`PUBLIC_WS_URL=auto` 由后端按 Host 推导 WS |
 | 导出 | `window.httpConfig.currentEnv` |
 
-| 环境 | 游戏服 `apiBase` | 资料网关 `userApiBase` |
+| 环境 | 游戏服 `apiBase` | 资料地址 `userApiBase`（对照，玩家页不调用） |
 |------|------------------|------------------------|
 | local | `http://<hostname>:4000` | 空，不查资料 |
 | small-test | `https://chanpin-yongyan-h5-game-server-yongyan.small-test.haochang.tv` | `https://chanpin-wanfa-proxy.small-test.haochang.tv` |
@@ -89,9 +90,9 @@
 | 房间号 | 预填 `pc-` 加 4 位，可改；允许语音房的纯数字房间号，以便和 App 里的人同房 |
 | 提交 | 当前地址加上 `sim=1`、`simUserId`、`roomId` 后重新打开 |
 
-进入后按这个用户 ID 调 `{userApiBase}/api/user/profile`。查询参数只有 `_time` 和空业务参的 `_sign`（`md5("|" + unix秒 + "|" + signKey)`）。`authorize-token` 使用 `base64(userId,unix秒,browser)`，只在 small-test 的 sim 使用。查失败就停住，不进房。查到的昵称、头像、性别在 `join` 时按该游戏 `rest.md` 的展示字段带上。
+进入后由游戏服在 `im-token` 和入座时按这个用户 ID 查资料。小测浏览器查失败，这次接口失败，不进房。真机查失败仍进房，昵称用占位、头像空、性别为 0。`join` 不再带昵称、头像、性别。
 
-本机 sim（`sim-lobby` 或地址已带 `sim=1`）不调资料网关。e2e 也不调。
+本机 sim（`sim-lobby` 或地址已带 `sim=1`）不查资料。e2e 也不查。
 
 ---
 

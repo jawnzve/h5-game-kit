@@ -15,7 +15,6 @@ import {
   isChannelFullError,
   showChannelFullDialog,
 } from '@/lib/channel-full';
-import { fetchUserProfile, shouldFetchUserProfile, type UserProfile } from '@/services/user-profile';
 import { fetchServerTime as fetchHealthTime } from '@/services/health';
 import { applyServerTime as applyHealthTime } from '@/lib/server-time';
 import type { LoadingFailCode } from '@/lib/loading-fail';
@@ -23,7 +22,10 @@ import type { LoadingFailCode } from '@/lib/loading-fail';
 export interface RoomEntryApi {
   fetchServerTime?(timeoutMs: number): Promise<number>;
   applyServerTime?(serverTime: number): void;
-  fetchImToken(identity: ClientIdentity, timeoutMs: number): Promise<{ userId?: string }>;
+  fetchImToken(
+    identity: ClientIdentity,
+    timeoutMs: number,
+  ): Promise<{ userId?: string; name?: string; avatarUrl?: string; gender?: number }>;
   /** 返回快照阶段。空大厅也要带回 ready，不能空着。 */
   fetchSync(identity: ClientIdentity, timeoutMs: number): Promise<{ stage?: string }>;
   isSignExpired?(err: unknown): boolean;
@@ -32,7 +34,6 @@ export interface RoomEntryApi {
 export interface RoomEntryResult {
   identity: ClientIdentity;
   userId: string;
-  profile: UserProfile | null;
 }
 
 export class RoomEntryError extends Error {
@@ -99,13 +100,6 @@ export async function runRoomEntry(api: RoomEntryApi): Promise<RoomEntryResult> 
     const identity = idOutcome.value;
     applyTime(timeOutcome.value);
 
-    const profilePromise = shouldFetchUserProfile(identity)
-      ? fetchUserProfile(identity, timeout).catch((err: unknown) => {
-          if (identity.mode === 'sim') throw err;
-          return null;
-        })
-      : Promise.resolve(null);
-
     gate.assertCanStart('im_token');
     const stepTimeout = gate.requestTimeoutMs();
 
@@ -144,22 +138,21 @@ export async function runRoomEntry(api: RoomEntryApi): Promise<RoomEntryResult> 
       throw asEntryError(syncOutcome.reason, 'sync_rejected');
     }
 
-    const userId = tokenOutcome.value.userId?.trim() ?? '';
+    const token = tokenOutcome.value;
+    const userId = token.userId?.trim() ?? '';
     if (!userId) throw new RoomEntryError('im_token_no_user');
     if (!syncOutcome.value.stage?.trim()) throw new RoomEntryError('sync_bad_response');
 
-    let profile: UserProfile | null = null;
-    try {
-      profile = await profilePromise;
-    } catch (err) {
-      throw asEntryError(err, 'im_token_rejected');
-    }
-
     await waitGameAssetPreload(assets);
     return {
-      identity: { ...identity, userId },
+      identity: {
+        ...identity,
+        userId,
+        name: token.name ?? identity.name,
+        avatarUrl: token.avatarUrl ?? identity.avatarUrl,
+        gender: token.gender ?? identity.gender,
+      },
       userId,
-      profile,
     };
   } catch (err) {
     abortGameAssetPreload();

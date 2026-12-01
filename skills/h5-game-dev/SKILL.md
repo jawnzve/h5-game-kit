@@ -22,9 +22,8 @@ description: >-
 ## 输出
 
 - App 完整：`identity` / Centrifugo / sync / REST；`version` 幂等
-- 小测电脑浏览器：不在 App 内且还没有 `sim=1` 时，先填用户 ID 和可改房间号（允许纯数字），再以 sim 进入。按用户 ID 查 small-test 资料网关，失败则停住；该令牌只在 small-test sim 使用。本机 sim 不查资料。审核、正式不提供该入口。见 `docs/LOCAL-SERVER-SPEC.md` §5.1、`docs/BACKEND-SPEC.md` §3.1
-- 资料请求用脚手架 `src/services/user-profile.ts`，不要重写签名。查到的字段按该游戏 `rest.md` 放进 `join`
-- 进房检测用 `runRoomEntry`。`fetchSync` 空大厅也要带回 `ready`，算成功；失败留在加载页。`channel_full` 由它弹窗并关页，不要再画加载失败清单。校时只在进房、回前台、签名过期重试，打 `GET /health` 后 `applyServerTime`。桥 `timestamp` 不校时。IM 和操作回包不校时。8 秒到了不再发下一步；已经发出的请求按自己的 8 秒等到返回再判断。通过后资源预加载最多再等 5 秒。加载失败文案和进度条用脚手架的 `LoadingFail`、`LoadingProgress`。预加载文件写在 `asset-preload-catalog.ts`。`join` 字段按该游戏 `rest.md`
+- 小测电脑浏览器：不在 App 内且还没有 `sim=1` 时，先填用户 ID 和可改房间号（允许纯数字），再以 sim 进入。资料由游戏服在 `im-token` 里查，失败则停住；本机 sim 不查。审核、正式不提供该入口。见 `docs/LOCAL-SERVER-SPEC.md` §5.1、`docs/BACKEND-SPEC.md` §3.1
+- 进房检测用 `runRoomEntry`。昵称、头像、性别用 `im-token` 响应。`fetchSync` 空大厅也要带回 `ready`，算成功；失败留在加载页。`channel_full` 由它弹窗并关页，不要再画加载失败清单。校时只在进房、回前台、签名过期重试，打 `GET /health` 后 `applyServerTime`。桥 `timestamp` 不校时。IM 和操作回包不校时。8 秒到了不再发下一步；已经发出的请求按自己的 8 秒等到返回再判断。通过后资源预加载最多再等 5 秒。加载失败文案和进度条用脚手架的 `LoadingFail`、`LoadingProgress`。预加载文件写在 `asset-preload-catalog.ts`。`join` 字段按该游戏 `rest.md`，不要传昵称、头像、性别
 - 准备底栏用 `ReadyFooter`。`join` 接到该游戏入座接口，`start` 接到开局接口，`leave` 和 `cancel` 接到准备阶段离座（不关页）。接口名按该游戏 `rest.md`。点之前先 `toastIfRoomFull` / `toastIfTooFewPlayers` / `toastIfKickBlocked`。§1.1 要跨语音房匹配时，按钮、弹窗、空位三个灰点和四句提示用脚手架那套，规则见 `docs/MATCH-SPEC.md`，不要重写。观众也显示弹窗。匹配中「加入游戏」和「开始游戏」仍留着，点到提示「正在匹配中，稍后再试」，不发 `join` / `start`。离座后再进仍是观众
 - 进局后 `setSyncHandler` 走 `runWithInGameRecovery`，失败锁画面、警告框重连，不吐司。HTTP 成功或倒计时归零后 `createImWaitSync` 等 2 秒；收到已应用的 IM 后 `stop`。IM 若在 HTTP 返回前已经采用，不要再开这 2 秒。结算钉住或仍在加载页时不要为等 IM 去 sync。不要 `startDelayedSyncDetection`。壳上挂 `useRuntimeRecoveryUi`。转圈在这一次 sync 的 HTTP 结束时关掉，不因为 IM 先到就提前关。转圈文案用脚手架里的「同步数据中...」。转圈期间只有顶栏返回、规则、设置可点。IM 非主动断开用 `createImReconnect`：转圈「网络不好，重连中...」，等 1 秒再连 1 次，成功后补 sync；仍失败才出警告框。点重新连接走 `retry`
 - 倒计时用 `createCountdownTicker`。结束时刻从该游戏快照取。展示 `{N}s` 用 `formatStageCountdownLabel`。只展示，到点由后端切阶段。哪些阶段显示、多久，写在 product.md。结束时刻和上一帧不同时调用 `noteEndsAtChanged`，否则归零回调不会再响。同一结束时刻只武装一次，必须先见过剩余大于 0 再落到 0。进页时已经过期的时刻不要武装

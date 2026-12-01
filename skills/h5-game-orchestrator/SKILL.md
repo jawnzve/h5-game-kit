@@ -51,7 +51,7 @@ description: >-
 
 ## 用户只输入规则时
 
-1. 无 gameId → 先问。游戏服和资料网关地址已在脚手架 `http-config.js`，沿用，不要改，除非用户明确说域名变了
+1. 无 gameId → 先问。游戏服地址已在脚手架 `http-config.js`，沿用，不要改，除非用户明确说域名变了。玩家页不再用 `userApiBase` 查资料，由游戏服去查
 2. 无游戏仓 → 人说建仓时，同一句话里给出游戏 `GameId`、中文 `GameName` 和目录，接着代跑 `new-game.ps1 -GameName <中文名> -InstallSkills`。不要先只收「帮我建仓库」再追问一轮。缺了才补问，不猜。人说仓库已经有了、只要工具链时，代跑 `init-game.ps1 -InstallSkills -InstallAgentMd`，中文名有就传 `-GameName`。建仓和装工具链已经带上 Skill。只有仓库里没有技能、人明确说要装时，才代跑 `init-game.ps1 -InstallSkills`。只输入规则、还没有仓时不要自己建。不要把脚本贴给用户自己执行，也不要让用户复制 `skills/` 或用 @ 引用技能文件
 3. **①** → 写 product + **§1.1**；请用户确认玩法与基础设施
 4. 确认后 **②** → Preview；**请用户确认原型**

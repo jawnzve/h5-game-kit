@@ -1,6 +1,7 @@
 /**
  * HTTP 配置 — 按页面 hostname 选环境（见 kit LOCAL-SERVER-SPEC.md）
  * 游戏服与资料网关预设暂固定为当前这套环境，新建游戏沿用，不要改成别的项目地址。
+ * userApiBase 只留作对照。玩家页不再用它查资料，由游戏服按环境去查。
  * 私网 / localhost → local（本机 :4000）。
  */
 function _localApiBase() {

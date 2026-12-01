@@ -85,7 +85,7 @@ export const LOADING_FAIL_CODE_LABELS: Record<LoadingFailCode, string> = {
   im_token_network_error: '4. 用户信息网络错误',
   im_token_http_error: '4. 用户信息 HTTP 非 2xx',
   im_token_sign_expired: '4. 用户信息签名过期',
-  im_token_rejected: '4. 用户信息业务拒绝',
+  im_token_rejected: '4. 查不到该用户资料',
   im_token_no_user: '4. 响应缺少 userId',
 
   sync_http_timeout: '5. sync HTTP 超时',

@@ -22,6 +22,7 @@ description: >-
 
 - `internal/games/<gameId>/` + `docs/games/<gameId>/im.md`、`rest.md`、`fixtures/`
 - 有结算页时：局终立刻清座，阶段回到 `ready`，本局字段清空，并删掉这个房间。不要把 `settle` 存成房间阶段。下一次 `join` 当新房写入，`version` 从 0 计。读到残留的 `settle` 时同样清座回 `ready`。操作接口的 HTTP 回包只表示成败。有人的准备厅或局中 30 分钟没有写入就会过期删房，过期不推 IM，重建后 `version` 也从 0 计。前端怎么钉住见 `h5-game-dev`，这里不重复
+- 昵称、头像、性别由游戏服查。除本机 sim 外，`im-token` 和入座（含再来一局入座）各查一次。成功写入响应或座位。忽略 body 的 `name`、`avatarUrl`、`gender`。小测浏览器查失败返回「查不到该用户资料」，不进房。真机查失败仍成功，用占位昵称、空头像、性别 0。本机 sim 不查，按 userId 生成占位昵称。配置中心项目 `loong`、服务 `h5-game-server` 的 `[qni]`。拉不到这三项的环境不要假定有资料网关
 - 第一个入座的是房主；房主离开或被踢后交给还在座、最早入座的下一位。最少人数和最多人数与前端同一对数字
 - 踢人是单独的 `kick`，只在准备阶段。座位效果与准备阶段 `leave` 相同，不记逃跑，并禁 30 秒再加入。不要用 `leave` 代替 `kick`
 - `GET /health` 免签，返回 `serverTime`。这是通用接口，新游戏不要另写一套校时
